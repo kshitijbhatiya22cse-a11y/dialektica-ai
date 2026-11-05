@@ -3,8 +3,8 @@ from .models import Persona, Topic, DebateSession, DebateRound, DebateJudgement,
 
 @admin.register(Persona)
 class PersonaAdmin(admin.ModelAdmin):
-    list_display = ('avatar_emoji', 'name', 'difficulty', 'debate_style', 'is_pro_only', 'order')
-    list_filter = ('difficulty', 'is_pro_only')
+    list_display = ('avatar_emoji', 'name', 'difficulty', 'debate_style', 'order')
+    list_filter = ('difficulty',)
     search_fields = ('name', 'title', 'description')
     prepopulated_fields = {'slug': ('name',)}
 

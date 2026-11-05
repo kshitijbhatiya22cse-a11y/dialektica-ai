@@ -83,7 +83,3 @@ class DialecticaEngineTests(TestCase):
         # Test Arena
         resp = client.get(reverse('arena', args=[self.session.id]))
         self.assertEqual(resp.status_code, 200)
-
-        # Test Pricing
-        resp = client.get(reverse('pricing'))
-        self.assertEqual(resp.status_code, 200)

@@ -1,80 +1,12 @@
 from django.core.management.base import BaseCommand
 from debates.models import Persona, Topic
-from subscriptions.models import SubscriptionPlan
 from django.contrib.auth.models import User
 from accounts.models import UserProfile
 
 class Command(BaseCommand):
-    help = "Seed database with initial Personas, Topics, Subscription Plans, and Demo Content."
+    help = "Seed database with Personas, Topics, and Demo Content."
 
     def handle(self, *args, **options):
-        self.stdout.write("Seeding Subscription Plans...")
-        plans_data = [
-            {
-                "name": "Free Sparrer",
-                "code": "free",
-                "price_monthly": 0,
-                "badge": "Starter",
-                "description": "Essential sparring arena for sharpening logic and testing arguments against AI.",
-                "debates_per_day": 5,
-                "can_create_custom_topics": False,
-                "can_access_grandmasters": False,
-                "can_export_pdf_reports": False,
-                "fallacy_deep_audit": False,
-                "features_list": [
-                    "5 Debates per day",
-                    "Access to Apprentice & Challenger Personas",
-                    "Standard AI Chief Justice Scoring",
-                    "Community Debate Arena Access"
-                ],
-                "order": 1
-            },
-            {
-                "name": "Pro Master",
-                "code": "pro",
-                "price_monthly": 19,
-                "badge": "Most Popular",
-                "description": "Unconstrained dialectic arena with custom prompts, ruthless Grandmasters, and deep audits.",
-                "debates_per_day": 999,
-                "can_create_custom_topics": True,
-                "can_access_grandmasters": True,
-                "can_export_pdf_reports": True,
-                "fallacy_deep_audit": True,
-                "features_list": [
-                    "Unlimited Daily Debates",
-                    "Custom Topics & Debate Prompts",
-                    "Unlock Grandmaster Socrates & Machiavelli",
-                    "Comprehensive Fallacy & Rhetoric Audit",
-                    "Spectator Duel Arena (AI vs AI clash)",
-                    "Downloadable PDF Adjudication Certificates"
-                ],
-                "order": 2
-            },
-            {
-                "name": "Socrates Elite",
-                "code": "enterprise",
-                "price_monthly": 49,
-                "badge": "Power Dialectician",
-                "description": "Enterprise grade rhetorical sparring, custom persona creation, and team debate analytics.",
-                "debates_per_day": 5000,
-                "can_create_custom_topics": True,
-                "can_access_grandmasters": True,
-                "can_export_pdf_reports": True,
-                "fallacy_deep_audit": True,
-                "features_list": [
-                    "Everything in Pro Master",
-                    "Create Custom AI Personas with unique worldviews",
-                    "Private Team Debates & Leaderboards",
-                    "Dedicated High-Speed LLM Inference Priority",
-                    "Team Elo Ranking & Rhetorical Skills Matrix"
-                ],
-                "order": 3
-            }
-        ]
-
-        for p in plans_data:
-            SubscriptionPlan.objects.update_or_create(code=p["code"], defaults=p)
-
         self.stdout.write("Seeding Personas...")
         personas_data = [
             {
@@ -126,7 +58,7 @@ class Command(BaseCommand):
                 "description": "Focuses on procedural integrity, burden of proof, statutory precedents, and constitutional equilibrium.",
                 "debate_style": "Forensic, Methodical & Evidence-Weighted",
                 "system_prompt": "You are Sarah, an elite appellate lawyer. You demand verifiable evidence, test jurisdictions, and enforce burden of proof.",
-                "is_pro_only": True,
+                "is_pro_only": False,
                 "order": 4
             },
             {
@@ -139,7 +71,7 @@ class Command(BaseCommand):
                 "description": "Analyzes all issues through incentives, power structures, statecraft, and human nature as it is, not as it should be.",
                 "debate_style": "Realpolitik & Strategic Pragmatism",
                 "system_prompt": "You are a Machiavellian political theorist. You do not trade in moral platitudes; you analyze leverage, power, and incentive traps.",
-                "is_pro_only": True,
+                "is_pro_only": False,
                 "order": 5
             },
             {
@@ -212,11 +144,9 @@ class Command(BaseCommand):
         for t in topics_data:
             Topic.objects.update_or_create(title=t["title"], defaults=t)
 
-        # Create demo admin user if not exists
         if not User.objects.filter(username="admin").exists():
             admin_user = User.objects.create_superuser("admin", "admin@dialectica.ai", "admin123")
             admin_profile, _ = UserProfile.objects.get_or_create(user=admin_user)
-            admin_profile.tier = "PRO"
             admin_profile.elo_rating = 1650
             admin_profile.debates_count = 15
             admin_profile.wins = 12
@@ -225,4 +155,4 @@ class Command(BaseCommand):
             admin_profile.save()
             self.stdout.write("Created demo admin user (admin / admin123)")
 
-        self.stdout.write(self.style.SUCCESS("Database seeded successfully with Dialectica AI SaaS content!"))
+        self.stdout.write(self.style.SUCCESS("All personas and topics unlocked for free!"))

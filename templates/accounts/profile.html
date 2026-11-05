@@ -26,23 +26,12 @@
                 </div>
             </div>
 
-            <!-- Tier Status & Action -->
-            <div class="flex flex-col items-start sm:items-end gap-2.5">
-                <div class="flex items-center gap-2">
-                    <span class="text-xs text-slate-400 font-medium">Plan:</span>
-                    <span class="px-3 py-1 rounded-xl text-xs font-bold uppercase tracking-wider
-                        {% if profile.is_pro %}bg-amber-500/20 text-amber-300 border border-amber-500/30
-                        {% else %}bg-slate-800 text-slate-300 border border-slate-700{% endif %}">
-                        {{ profile.tier }}
-                    </span>
-                </div>
-
-                {% if not profile.is_pro %}
-                <a href="{% url 'pricing' %}" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-xs shadow-md transition-all flex items-center gap-1.5">
-                    <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-                    <span>Upgrade to Pro</span>
+            <!-- Action -->
+            <div>
+                <a href="{% url 'new_debate' %}" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5">
+                    <i data-lucide="swords" class="w-4 h-4"></i>
+                    <span>Launch New Match</span>
                 </a>
-                {% endif %}
             </div>
         </div>
 
@@ -67,9 +56,9 @@
             </div>
 
             <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Daily Sparring Left</div>
-                <div class="text-3xl font-black text-emerald-400 font-mono mt-1">{{ daily_remaining }}</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">Resets at midnight UTC</div>
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Sparring Access</div>
+                <div class="text-3xl font-black text-emerald-400 font-mono mt-1">Unlimited</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">All Personas Unlocked</div>
             </div>
         </div>
     </div>

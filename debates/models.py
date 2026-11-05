@@ -95,7 +95,7 @@ class DebateSession(models.Model):
     persona_1 = models.ForeignKey(Persona, on_delete=models.CASCADE, related_name='debates_p1')
     persona_2 = models.ForeignKey(Persona, on_delete=models.SET_NULL, null=True, blank=True, related_name='debates_p2')
     
-    current_round = models.IntegerField(default=1) # 1: Opening, 2: Rebuttal, 3: Cross-Exam, 4: Closing, 5: Judged
+    current_round = models.IntegerField(default=1)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='ACTIVE')
     winner = models.CharField(max_length=20, choices=WINNER_CHOICES, default='PENDING')
     
@@ -142,17 +142,13 @@ class DebateRound(models.Model):
     ]
 
     session = models.ForeignKey(DebateSession, on_delete=models.CASCADE, related_name='rounds')
-    round_number = models.IntegerField() # 1 to 4
+    round_number = models.IntegerField()
     speaker = models.CharField(max_length=10, choices=SPEAKER_CHOICES)
     speaker_name = models.CharField(max_length=100)
     stance = models.CharField(max_length=10, choices=[('PRO', 'PRO'), ('CON', 'CON')])
     speech_title = models.CharField(max_length=150, blank=True)
     content = models.TextField()
-    
-    # Detected fallacies stored as a JSON list of objects:
-    # [{"name": "Strawman", "explanation": "..."}, {"name": "Ad Hominem", "explanation": "..."}]
     detected_fallacies = models.JSONField(default=list, blank=True)
-    
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -169,11 +165,9 @@ class DebateJudgement(models.Model):
     summary_verdict = models.TextField()
     detailed_critique = models.TextField()
 
-    # Scores (0 to 100)
     speaker_1_name = models.CharField(max_length=100)
     speaker_1_total_score = models.IntegerField(default=75)
     speaker_1_metrics = models.JSONField(default=dict)
-    # e.g.: {"logic": 85, "persuasion": 80, "fallacy_resistance": 90, "rhetoric": 75, "rebuttal": 85}
 
     speaker_2_name = models.CharField(max_length=100)
     speaker_2_total_score = models.IntegerField(default=75)

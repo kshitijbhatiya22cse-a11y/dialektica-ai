@@ -8,7 +8,7 @@ from .ai_service import generate_speech, adjudicate_debate, detect_fallacies_in_
 from accounts.models import UserProfile
 
 def home(request):
-    """SaaS Landing Page: Hero, Feature showcase, Live Ticker, Featured Topics."""
+    """Landing Page: Hero, Feature showcase, Live Ticker, Featured Topics."""
     featured_topics = Topic.objects.filter(is_featured=True)[:6]
     personas = Persona.objects.all()[:6]
     recent_debates = DebateSession.objects.filter(status='COMPLETED').order_by('-created_at')[:4]
@@ -21,7 +21,7 @@ def home(request):
         'personas': personas,
         'recent_debates': recent_debates,
         'stats': {
-            'total_debates': total_debates + 128, # Added base for social proof
+            'total_debates': total_debates + 128,
             'completed_judgements': completed_judgements + 94,
             'personas_count': Persona.objects.count(),
         }
@@ -33,14 +33,6 @@ def new_debate(request):
     """Debate Setup Wizard: Pick Topic, Mode, Persona, and Stance."""
     topics = Topic.objects.all()
     personas = Persona.objects.all()
-    
-    is_pro = False
-    if request.user.is_authenticated:
-        profile, _ = UserProfile.objects.get_or_create(user=request.user)
-        is_pro = profile.is_pro
-        if not profile.can_debate_today():
-            messages.warning(request, "You have reached your free daily debate sparring limit (5/5). Upgrade to Pro for unlimited sparring!")
-            return redirect('pricing')
 
     if request.method == 'POST':
         mode = request.POST.get('mode', 'USER_VS_AI')
@@ -62,7 +54,6 @@ def new_debate(request):
         persona_2 = None
         if mode == 'AI_VS_AI':
             if not persona_2_id or persona_1_id == persona_2_id:
-                # pick a different second persona
                 persona_2 = Persona.objects.exclude(id=persona_1.id).first()
             else:
                 persona_2 = get_object_or_404(Persona, id=persona_2_id)
@@ -104,7 +95,6 @@ def new_debate(request):
     context = {
         'topics': topics,
         'personas': personas,
-        'is_pro': is_pro,
     }
     return render(request, 'debates/new_debate.html', context)
 
@@ -185,7 +175,6 @@ def submit_speech(request, session_id):
 
         # 4. Advance round or conclude debate
         if current_r >= 4:
-            # All 4 rounds complete: Adjudicate!
             session.status = 'COMPLETED'
             session.current_round = 5
             
@@ -211,7 +200,6 @@ def submit_speech(request, session_id):
             session.winner = judgement_data['winner_code']
             session.save()
 
-            # Record stats on user profile if logged in
             if request.user.is_authenticated:
                 profile, _ = UserProfile.objects.get_or_create(user=request.user)
                 outcome = 'WIN' if session.winner == 'USER' else ('LOSS' if session.winner == 'AI' else 'DRAW')
@@ -261,7 +249,6 @@ def step_spectator_round(request, session_id):
 
     prior_rounds = list(session.rounds.all().order_by('round_number', 'created_at'))
 
-    # P1 speaks (PRO)
     p1_speech = generate_speech(session, current_r, p1, 'PRO', prior_rounds)
     r1 = DebateRound.objects.create(
         session=session,
@@ -274,7 +261,6 @@ def step_spectator_round(request, session_id):
         detected_fallacies=p1_speech.get('detected_fallacies', [])
     )
 
-    # P2 speaks (CON) with P1's newly generated argument in context
     prior_rounds.append(r1)
     p2_speech = generate_speech(session, current_r, p2, 'CON', prior_rounds)
     DebateRound.objects.create(
@@ -289,7 +275,6 @@ def step_spectator_round(request, session_id):
     )
 
     if current_r >= 4:
-        # Complete!
         session.status = 'COMPLETED'
         session.current_round = 5
         judgement_data = adjudicate_debate(session)
@@ -327,7 +312,6 @@ def debate_detail(request, session_id):
     rounds = session.rounds.all().order_by('round_number', 'created_at')
     judgement = getattr(session, 'judgement', None)
 
-    # Check if session is upvoted by current visitor
     session_key = request.session.session_key
     has_upvoted = False
     if session_key:
