@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+
+{% block title %}Dialectica AI | The Argument Arena & Rhetoric Sparring Platform{% endblock %}
+
+{% block content %}
+<div class="relative overflow-hidden pt-8 pb-20">
+    <!-- Background Glow -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 glow-radial pointer-events-none opacity-70"></div>
+
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 relative z-10">
+        
+        <!-- Hero Section -->
+        <div class="text-center max-w-3xl mx-auto pt-8 pb-12">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-950/80 border border-violet-700/50 text-violet-300 text-xs font-semibold mb-6 shadow-inner">
+                <span class="flex h-2 w-2 rounded-full bg-violet-400 animate-ping"></span>
+                <span>The First Autonomous AI Argument Arena & Judge</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight sm:leading-none">
+                Sharpen your mind in the <br/>
+                <span class="bg-gradient-to-r from-violet-400 via-indigo-300 to-cyan-400 bg-clip-text text-transparent">
+                    Dialectic Colosseum
+                </span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Spar against ruthless philosophical AI personas, dismantle opposing premises in 4 structured rounds, and receive real-time fallacy audits from the AI Chief Justice.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="{% url 'new_debate' %}" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold text-base shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/50 transition-all flex items-center justify-center gap-2 group">
+                    <span>Enter The Arena</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="{% url 'community_arena' %}" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-850 text-slate-300 hover:text-white font-semibold text-base border border-slate-800 transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="eye" class="w-4 h-4 text-slate-400"></i>
+                    <span>Watch AI Titans Clash</span>
+                </a>
+            </div>
+
+            <!-- Social proof ticker -->
+            <div class="mt-12 pt-8 border-t border-slate-900/80 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">{{ stats.total_debates }}</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold mt-1">Debates Fought</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-violet-400 font-mono">{{ stats.personas_count }}</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold mt-1">Dialectic Personas</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono">{{ stats.completed_judgements }}</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold mt-1">Verdicts Delivered</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">100%</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold mt-1">Fallacy Detection</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Arena Topics -->
+        <div class="mt-14">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+                        <i data-lucide="flame" class="w-6 h-6 text-amber-500"></i>
+                        <span>Featured Battlefields</span>
+                    </h2>
+                    <p class="text-sm text-slate-400">Select a high-stakes proposition and pick your stance.</p>
+                </div>
+                <a href="{% url 'new_debate' %}" class="text-sm font-semibold text-violet-400 hover:text-violet-300 flex items-center gap-1">
+                    <span>Custom Debate</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for topic in featured_topics %}
+                <div class="rounded-2xl bg-slate-900/60 border border-slate-800/90 p-6 flex flex-col justify-between hover:border-violet-500/40 hover:bg-slate-900/90 transition-all group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700/50">
+                                {{ topic.category }}
+                            </span>
+                            <span class="text-xs text-slate-500 flex items-center gap-1 font-mono">
+                                <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                                {{ topic.debates_count }} duels
+                            </span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-100 group-hover:text-violet-300 transition-colors mb-3 line-clamp-2 leading-snug">
+                            "{{ topic.title }}"
+                        </h3>
+                        <p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">
+                            {{ topic.description }}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <div class="flex items-center space-x-1.5 text-xs text-slate-400">
+                            <span class="text-cyan-400 font-semibold">PRO</span> vs <span class="text-rose-400 font-semibold">CON</span>
+                        </div>
+                        <a href="{% url 'new_debate' %}?topic_id={{ topic.id }}" class="px-3 py-1.5 rounded-lg bg-violet-600/20 hover:bg-violet-600 text-violet-300 hover:text-white border border-violet-500/30 text-xs font-semibold transition-all flex items-center gap-1">
+                            <span>Challenge</span>
+                            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- The Dialectic Personas Showcase -->
+        <div class="mt-20">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Meet the Dialectic Sparring Titans</h2>
+                <p class="text-slate-400 text-sm">Every persona possesses a unique epistemological worldview, rhetorical strategy, and counter-attack style.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for persona in personas %}
+                <div class="rounded-2xl bg-slate-900/40 border border-slate-800 p-6 hover:border-slate-700 transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br {{ persona.avatar_color }} flex items-center justify-center text-2xl shadow-md">
+                            {{ persona.avatar_emoji }}
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border
+                                {% if persona.difficulty == 'GRANDMASTER' %}bg-rose-950/80 text-rose-300 border-rose-800
+                                {% elif persona.difficulty == 'CHALLENGER' %}bg-indigo-950/80 text-indigo-300 border-indigo-800
+                                {% else %}bg-emerald-950/80 text-emerald-300 border-emerald-800{% endif %}">
+                                {{ persona.difficulty }}
+                            </span>
+                            {% if persona.is_pro_only %}
+                            <span class="text-[10px] font-bold text-amber-400 mt-1 flex items-center gap-0.5">
+                                <i data-lucide="crown" class="w-3 h-3"></i> PRO ONLY
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-white">{{ persona.name }}</h3>
+                    <div class="text-xs text-violet-400 font-medium mb-3">{{ persona.title }}</div>
+                    <p class="text-xs text-slate-400 mb-4 line-clamp-3 leading-relaxed">
+                        {{ persona.description }}
+                    </p>
+
+                    <div class="text-[11px] text-slate-500 font-mono bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/60 mb-4">
+                        <span class="text-slate-400 font-semibold">Style:</span> {{ persona.debate_style }}
+                    </div>
+
+                    <a href="{% url 'new_debate' %}?persona_1_id={{ persona.id }}" class="block text-center w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-semibold border border-slate-700/60 transition-colors">
+                        Spar with {{ persona.name }}
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- 4-Round Architecture & Adjudication Explained -->
+        <div class="mt-20 rounded-3xl bg-gradient-to-b from-slate-900/80 to-slate-950 border border-slate-800 p-8 sm:p-12">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold text-violet-400 uppercase tracking-widest">Rigorous Dialectic Protocol</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Structured 4-Round Debate Architecture</h2>
+                <p class="text-slate-400 text-sm mt-2">Unlike open-ended chatbots, Dialectica AI follows professional collegiate and Oxford debate rules.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800/80">
+                    <div class="w-8 h-8 rounded-lg bg-violet-600/20 text-violet-400 font-mono font-bold flex items-center justify-center text-sm mb-3">01</div>
+                    <h4 class="text-sm font-bold text-white mb-1">Opening Salvo</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Establish initial perimeters, core premises, and evidentiary foundations.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800/80">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 font-mono font-bold flex items-center justify-center text-sm mb-3">02</div>
+                    <h4 class="text-sm font-bold text-white mb-1">Rebuttal & Critique</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Directly attack contradictions and unstated assumptions in opponent's thesis.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800/80">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-600/20 text-cyan-400 font-mono font-bold flex items-center justify-center text-sm mb-3">03</div>
+                    <h4 class="text-sm font-bold text-white mb-1">Cross-Examination</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Stress-test boundary conditions, second-order effects, and edge-case hypocrisies.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800/80">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-600/20 text-emerald-400 font-mono font-bold flex items-center justify-center text-sm mb-3">04</div>
+                    <h4 class="text-sm font-bold text-white mb-1">Closing & Verdict</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Synthesize your case. The AI Chief Justice scores 5 dimensions and crowns the victor.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ready to Spar CTA -->
+        <div class="mt-20 text-center py-16 px-6 rounded-3xl bg-gradient-to-r from-violet-900/40 via-indigo-900/30 to-slate-900 border border-violet-800/40 relative overflow-hidden">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Ready to Test Your Rhetorical Blade?</h2>
+            <p class="text-slate-300 max-w-xl mx-auto text-sm sm:text-base mb-8">
+                Sharpen critical thinking, practice legal and philosophical arguments, or just enjoy watching brilliant AI minds collide.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="{% url 'new_debate' %}" class="px-8 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-sm shadow-xl transition-all">
+                    Start Debate Now (Free)
+                </a>
+                <a href="{% url 'pricing' %}" class="px-6 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-300 font-semibold text-sm border border-slate-700 transition-colors">
+                    View SaaS Pro Features
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

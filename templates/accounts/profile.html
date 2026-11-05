@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block title %}Debater Dashboard | Dialectica AI{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 lg:px-8 py-10">
+
+    <!-- Profile Header Card -->
+    <div class="rounded-3xl bg-slate-900/80 border border-slate-800 p-6 sm:p-10 mb-10 shadow-2xl relative overflow-hidden backdrop-blur-sm">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+            <div class="flex items-center gap-5">
+                <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-3xl font-black text-white shadow-xl shadow-indigo-600/25">
+                    {{ request.user.username|slice:":1"|upper }}
+                </div>
+                <div>
+                    <div class="flex items-center gap-3">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">{{ request.user.username }}</h1>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border {{ rank_badge }}">
+                            {{ rank_title }}
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">{{ profile.bio }}</p>
+                    <span class="text-[11px] text-slate-500 font-mono mt-2 block">
+                        Member since {{ request.user.date_joined|date:"M Y" }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tier Status & Action -->
+            <div class="flex flex-col items-start sm:items-end gap-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-slate-400 font-medium">Plan:</span>
+                    <span class="px-3 py-1 rounded-xl text-xs font-bold uppercase tracking-wider
+                        {% if profile.is_pro %}bg-amber-500/20 text-amber-300 border border-amber-500/30
+                        {% else %}bg-slate-800 text-slate-300 border border-slate-700{% endif %}">
+                        {{ profile.tier }}
+                    </span>
+                </div>
+
+                {% if not profile.is_pro %}
+                <a href="{% url 'pricing' %}" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-xs shadow-md transition-all flex items-center gap-1.5">
+                    <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                    <span>Upgrade to Pro</span>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- 4-Stat Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 text-center sm:text-left">
+            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Elo Rating</div>
+                <div class="text-3xl font-black text-violet-400 font-mono mt-1">{{ profile.elo_rating }}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">{{ rank_title }}</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Win Rate</div>
+                <div class="text-3xl font-black text-cyan-400 font-mono mt-1">{{ profile.win_rate }}%</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">{{ profile.wins }}W / {{ profile.losses }}L / {{ profile.draws }}D</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Total Debates</div>
+                <div class="text-3xl font-black text-white font-mono mt-1">{{ profile.debates_count }}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Arena Sparring Matches</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Daily Sparring Left</div>
+                <div class="text-3xl font-black text-emerald-400 font-mono mt-1">{{ daily_remaining }}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Resets at midnight UTC</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Match History Table -->
+    <div class="rounded-3xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i data-lucide="history" class="w-5 h-5 text-violet-400"></i>
+                    <span>Your Recent Matches</span>
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">Track outcomes, review fallacies, and inspect Chief Justice verdicts.</p>
+            </div>
+
+            <a href="{% url 'new_debate' %}" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs shadow-md transition-all flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>New Duel</span>
+            </a>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead>
+                    <tr class="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-semibold">
+                        <th class="pb-3 px-3">Date</th>
+                        <th class="pb-3 px-3">Topic Proposition</th>
+                        <th class="pb-3 px-3">Opponent</th>
+                        <th class="pb-3 px-3">Stance</th>
+                        <th class="pb-3 px-3">Status</th>
+                        <th class="pb-3 px-3">Result</th>
+                        <th class="pb-3 px-3 text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60">
+                    {% for d in my_debates %}
+                    <tr class="hover:bg-slate-850/50 transition-colors">
+                        <td class="py-3.5 px-3 text-slate-400 font-mono whitespace-nowrap">{{ d.created_at|date:"M d, Y" }}</td>
+                        <td class="py-3.5 px-3 font-semibold text-white max-w-xs truncate">{{ d.display_topic }}</td>
+                        <td class="py-3.5 px-3 text-slate-300 flex items-center gap-1.5 whitespace-nowrap">
+                            <span>{{ d.persona_1.avatar_emoji }}</span>
+                            <span>{{ d.persona_1.name }}</span>
+                        </td>
+                        <td class="py-3.5 px-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded font-bold font-mono text-[10px]
+                                {% if d.user_stance == 'PRO' %}bg-cyan-500/20 text-cyan-300 border border-cyan-500/30
+                                {% else %}bg-rose-500/20 text-rose-300 border border-rose-500/30{% endif %}">
+                                {{ d.user_stance }}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold
+                                {% if d.status == 'COMPLETED' %}bg-emerald-500/20 text-emerald-300 border border-emerald-500/30
+                                {% else %}bg-amber-500/20 text-amber-300 border border-amber-500/30{% endif %}">
+                                {{ d.status }}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-3 whitespace-nowrap font-bold">
+                            {% if d.winner == 'USER' %}
+                                <span class="text-emerald-400">VICTORY (+25)</span>
+                            {% elif d.winner == 'AI' %}
+                                <span class="text-rose-400">DEFEAT (-18)</span>
+                            {% elif d.winner == 'DRAW' %}
+                                <span class="text-slate-400">DRAW (+3)</span>
+                            {% else %}
+                                <span class="text-slate-500 font-normal">In Progress</span>
+                            {% endif %}
+                        </td>
+                        <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                            {% if d.status == 'COMPLETED' %}
+                            <a href="{% url 'debate_detail' d.id %}" class="text-violet-400 hover:text-violet-300 font-semibold">Inspect &rarr;</a>
+                            {% else %}
+                            <a href="{% url 'arena' d.id %}" class="text-amber-400 hover:text-amber-300 font-semibold">Resume &rarr;</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="py-10 text-center text-slate-500">
+                            No debates logged yet. Launch your first match above!
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+
+{% block title %}Start New Debate Match | Dialectica AI{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 lg:px-8 py-10" x-data="{
+    mode: 'USER_VS_AI',
+    topicType: 'preset',
+    selectedTopicId: '{{ request.GET.topic_id|default:topics.0.id }}',
+    customTopic: '',
+    stance: 'PRO',
+    persona1: '{{ request.GET.persona_1_id|default:personas.0.id }}',
+    persona2: '{{ personas.1.id }}',
+    isPro: {{ is_pro|yesno:'true,false' }}
+}">
+
+    <div class="mb-8">
+        <a href="{% url 'home' %}" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white mb-3">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Back to Arena Overview</span>
+        </a>
+        <h1 class="text-3xl font-extrabold text-white">Configure Your Dialectic Duel</h1>
+        <p class="text-slate-400 text-sm mt-1">Select your arena mode, proposition, stance, and opponent.</p>
+    </div>
+
+    <form method="POST" action="{% url 'new_debate' %}" class="space-y-8">
+        {% csrf_token %}
+
+        <!-- Step 1: Choose Mode -->
+        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6">
+            <label class="block text-xs font-bold uppercase tracking-wider text-violet-400 mb-3">
+                01. Select Match Mode
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label :class="mode === 'USER_VS_AI' ? 'border-violet-500 bg-violet-950/20 shadow-md shadow-violet-500/10' : 'border-slate-800 bg-slate-950/50 hover:border-slate-700'"
+                       class="relative rounded-xl border p-4 cursor-pointer transition-all flex items-start gap-3.5">
+                    <input type="radio" name="mode" value="USER_VS_AI" x-model="mode" class="mt-1 text-violet-600 focus:ring-violet-500">
+                    <div>
+                        <div class="font-bold text-white text-sm flex items-center gap-2">
+                            <span>Human vs AI Sparring</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] bg-indigo-500/20 text-indigo-300 font-semibold">Standard</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            You step into the ring against an AI persona. Debate for 4 rounds, scored live by Chief Justice.
+                        </p>
+                    </div>
+                </label>
+
+                <label :class="mode === 'AI_VS_AI' ? 'border-violet-500 bg-violet-950/20 shadow-md shadow-violet-500/10' : 'border-slate-800 bg-slate-950/50 hover:border-slate-700'"
+                       class="relative rounded-xl border p-4 cursor-pointer transition-all flex items-start gap-3.5">
+                    <input type="radio" name="mode" value="AI_VS_AI" x-model="mode" class="mt-1 text-violet-600 focus:ring-violet-500">
+                    <div>
+                        <div class="font-bold text-white text-sm flex items-center gap-2">
+                            <span>AI vs AI Spectator Duel</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] bg-cyan-500/20 text-cyan-300 font-semibold">Colosseum</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            Pit two philosophical titans against each other and observe as they exchange round-by-round arguments.
+                        </p>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Step 2: Choose Topic -->
+        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6">
+            <div class="flex items-center justify-between mb-3">
+                <label class="text-xs font-bold uppercase tracking-wider text-violet-400">
+                    02. Select Proposition Topic
+                </label>
+                <div class="flex items-center gap-2 text-xs">
+                    <button type="button" @click="topicType = 'preset'" :class="topicType === 'preset' ? 'text-white font-semibold' : 'text-slate-400 hover:text-slate-200'">Featured</button>
+                    <span class="text-slate-600">|</span>
+                    <button type="button" @click="topicType = 'custom'" :class="topicType === 'custom' ? 'text-white font-semibold' : 'text-slate-400 hover:text-slate-200'">Custom Prompt</button>
+                </div>
+            </div>
+
+            <!-- Preset Topics Radio -->
+            <div x-show="topicType === 'preset'" class="space-y-2.5">
+                {% for topic in topics %}
+                <label :class="selectedTopicId == '{{ topic.id }}' ? 'border-indigo-500/80 bg-indigo-950/20 text-white' : 'border-slate-800 bg-slate-950/40 text-slate-300 hover:border-slate-700'"
+                       class="block rounded-xl border p-3.5 cursor-pointer transition-all">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <input type="radio" name="topic_id" value="{{ topic.id }}" x-model="selectedTopicId" class="text-violet-600 focus:ring-violet-500">
+                            <span class="text-sm font-semibold">"{{ topic.title }}"</span>
+                        </div>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 uppercase font-semibold">
+                            {{ topic.category }}
+                        </span>
+                    </div>
+                </label>
+                {% endfor %}
+            </div>
+
+            <!-- Custom Topic Input -->
+            <div x-show="topicType === 'custom'" class="space-y-3">
+                <div>
+                    <input type="radio" name="topic_id" value="custom" :checked="topicType === 'custom'" class="hidden">
+                    <input type="text" name="custom_topic" x-model="customTopic"
+                           placeholder="e.g. Free will is fundamentally an illusion fabricated by the brain..."
+                           class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 transition-colors">
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>Pose any philosophical, ethical, scientific, or technological question.</span>
+                    {% if not is_pro %}
+                    <span class="text-amber-400 flex items-center gap-1 font-medium">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Available on all plans
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Choose Stance (If User vs AI) -->
+        <div x-show="mode === 'USER_VS_AI'" class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6">
+            <label class="block text-xs font-bold uppercase tracking-wider text-violet-400 mb-3">
+                03. Choose Your Stance
+            </label>
+            <div class="grid grid-cols-2 gap-4">
+                <label :class="stance === 'PRO' ? 'border-cyan-500 bg-cyan-950/20 text-cyan-200' : 'border-slate-800 bg-slate-950/40 text-slate-400 hover:border-slate-700'"
+                       class="rounded-xl border p-4 cursor-pointer text-center transition-all flex flex-col items-center justify-center gap-1.5">
+                    <input type="radio" name="user_stance" value="PRO" x-model="stance" class="text-cyan-600 focus:ring-cyan-500">
+                    <span class="font-extrabold text-base text-cyan-400">AFFIRMATIVE (PRO)</span>
+                    <span class="text-xs text-slate-400">Argue in favor of the proposition</span>
+                </label>
+
+                <label :class="stance === 'CON' ? 'border-rose-500 bg-rose-950/20 text-rose-200' : 'border-slate-800 bg-slate-950/40 text-slate-400 hover:border-slate-700'"
+                       class="rounded-xl border p-4 cursor-pointer text-center transition-all flex flex-col items-center justify-center gap-1.5">
+                    <input type="radio" name="user_stance" value="CON" x-model="stance" class="text-rose-600 focus:ring-rose-500">
+                    <span class="font-extrabold text-base text-rose-400">NEGATIVE (CON)</span>
+                    <span class="text-xs text-slate-400">Argue against the proposition</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Step 4: Choose Personas -->
+        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6">
+            <label class="block text-xs font-bold uppercase tracking-wider text-violet-400 mb-3">
+                <span x-text="mode === 'USER_VS_AI' ? '04. Select Your AI Opponent' : '04. Select Combatant 1 (Affirmative)'"></span>
+            </label>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+                {% for persona in personas %}
+                <label :class="persona1 == '{{ persona.id }}' ? 'border-violet-500 bg-violet-950/30' : 'border-slate-800 bg-slate-950/50 hover:border-slate-700'"
+                       class="rounded-xl border p-3.5 cursor-pointer transition-all flex items-start gap-3">
+                    <input type="radio" name="persona_1_id" value="{{ persona.id }}" x-model="persona1" class="mt-1 text-violet-600">
+                    <div>
+                        <div class="flex items-center gap-1.5 font-bold text-white text-xs">
+                            <span>{{ persona.avatar_emoji }}</span>
+                            <span>{{ persona.name }}</span>
+                        </div>
+                        <div class="text-[10px] text-violet-400 mt-0.5">{{ persona.debate_style }}</div>
+                        <div class="text-[10px] text-slate-500 mt-1 uppercase font-semibold">{{ persona.difficulty }}</div>
+                    </div>
+                </label>
+                {% endfor %}
+            </div>
+
+            <!-- Second Persona if AI vs AI -->
+            <div x-show="mode === 'AI_VS_AI'" class="pt-6 border-t border-slate-800">
+                <label class="block text-xs font-bold uppercase tracking-wider text-cyan-400 mb-3">
+                    Select Combatant 2 (Negative Opponent)
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {% for persona in personas %}
+                    <label :class="persona2 == '{{ persona.id }}' ? 'border-cyan-500 bg-cyan-950/30' : 'border-slate-800 bg-slate-950/50 hover:border-slate-700'"
+                           class="rounded-xl border p-3.5 cursor-pointer transition-all flex items-start gap-3">
+                        <input type="radio" name="persona_2_id" value="{{ persona.id }}" x-model="persona2" class="mt-1 text-cyan-600">
+                        <div>
+                            <div class="flex items-center gap-1.5 font-bold text-white text-xs">
+                                <span>{{ persona.avatar_emoji }}</span>
+                                <span>{{ persona.name }}</span>
+                            </div>
+                            <div class="text-[10px] text-cyan-400 mt-0.5">{{ persona.debate_style }}</div>
+                            <div class="text-[10px] text-slate-500 mt-1 uppercase font-semibold">{{ persona.difficulty }}</div>
+                        </div>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-4 flex items-center justify-end gap-4">
+            <a href="{% url 'home' %}" class="px-5 py-3 rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition-colors">
+                Cancel
+            </a>
+            <button type="submit" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white font-bold text-sm shadow-xl shadow-indigo-600/30 transition-all flex items-center gap-2">
+                <span>Enter The Ring</span>
+                <i data-lucide="swords" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

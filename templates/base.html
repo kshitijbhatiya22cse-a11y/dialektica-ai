@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dialectica AI | The Argument Arena & Dialectic Sparring Platform{% endblock %}</title>
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151d2e',
+                            925: '#0b111e',
+                            950: '#070b13',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Chart.js for Radar Scorecards -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #070b13;
+            color: #f1f5f9;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b111e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+        .glow-radial {
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15), transparent 70%);
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+    {% include 'navbar.html' %}
+
+    <!-- Flash Messages -->
+    {% if messages %}
+    <div class="max-w-4xl mx-auto w-full px-4 pt-4">
+        {% for message in messages %}
+        <div class="flex items-center justify-between p-3.5 mb-2 rounded-xl text-sm font-medium border shadow-lg 
+            {% if message.tags == 'error' %}bg-rose-950/80 text-rose-300 border-rose-800/80
+            {% elif message.tags == 'warning' %}bg-amber-950/80 text-amber-300 border-amber-800/80
+            {% elif message.tags == 'success' %}bg-emerald-950/80 text-emerald-300 border-emerald-800/80
+            {% else %}bg-indigo-950/80 text-indigo-300 border-indigo-800/80{% endif %}">
+            <div class="flex items-center space-x-2.5">
+                {% if message.tags == 'error' %}<i data-lucide="alert-circle" class="w-4 h-4 text-rose-400"></i>
+                {% elif message.tags == 'warning' %}<i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
+                {% elif message.tags == 'success' %}<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                {% else %}<i data-lucide="info" class="w-4 h-4 text-indigo-400"></i>{% endif %}
+                <span>{{ message }}</span>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white ml-3">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content Container -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'footer.html' %}
+
+    <script>
+        // Render lucide icons
+        lucide.createIcons();
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
