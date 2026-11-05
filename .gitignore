@@ -1,0 +1,9 @@
+# Python & Django .gitignore
+venv/
+*.pyc
+__pycache__/
+*.sqlite3
+db.sqlite3-journal
+.env
+.DS_Store
+staticfiles/
