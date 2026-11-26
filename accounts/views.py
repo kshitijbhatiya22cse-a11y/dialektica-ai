@@ -81,6 +81,6 @@ def dashboard(request):
         'my_debates': my_debates,
         'rank_title': rank_title,
         'rank_badge': rank_badge,
-        'daily_remaining': max(0, 5 - profile.daily_debates_used) if not profile.is_pro else "Unlimited",
+        'daily_remaining': "Unlimited",
     }
     return render(request, 'accounts/profile.html', context)
