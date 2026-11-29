@@ -7,17 +7,17 @@ class Command(BaseCommand):
     help = "Seed database with Personas, Topics, and Demo Content."
 
     def handle(self, *args, **options):
-        self.stdout.write("Seeding Personas...")
+        self.stdout.write("Seeding Academic Personas...")
         personas_data = [
             {
                 "name": "Socrates of Athens",
                 "slug": "socrates-of-athens",
                 "title": "Master of Dialectics & Inquisitive First Principles",
                 "avatar_emoji": "🏛️",
-                "avatar_color": "from-amber-500 to-yellow-600",
+                "avatar_color": "bg-bronze-100 text-bronze-700 border-bronze-500/40",
                 "difficulty": "GRANDMASTER",
                 "description": "Dismantles assumptions by probing relentlessly into first principles, definitions, and underlying contradictions.",
-                "debate_style": "Socratic Questioning & Elenchus",
+                "debate_style": "Socratic Elenchus & Dialectic Probing",
                 "system_prompt": "You are Socrates. You do not shout dogmas. You examine the foundational assumptions of your opponent through disciplined inquiry.",
                 "is_pro_only": False,
                 "order": 1
@@ -25,9 +25,9 @@ class Command(BaseCommand):
             {
                 "name": "Techno-Optimist Neo",
                 "slug": "techno-optimist-neo",
-                "title": "Prophet of Exponential Acceleration & Computation",
-                "avatar_emoji": "🚀",
-                "avatar_color": "from-cyan-500 to-blue-600",
+                "title": "Scholar of Exponential Futurism & Computation",
+                "avatar_emoji": "📜",
+                "avatar_color": "bg-navy-100 text-navy-800 border-navy-700/30",
                 "difficulty": "CHALLENGER",
                 "description": "Champions technological acceleration, empirical scaling curves, market dynamism, and systemic agency.",
                 "debate_style": "Data-Driven & Proactive Accelerationism",
@@ -38,11 +38,11 @@ class Command(BaseCommand):
             {
                 "name": "Diogenes the Cynic",
                 "slug": "diogenes-the-cynic",
-                "title": "Unfiltered Skeptic from the Barrel of Reality",
+                "title": "Unvarnished Realist from the Barrel of Truth",
                 "avatar_emoji": "🏮",
-                "avatar_color": "from-emerald-500 to-teal-700",
+                "avatar_color": "bg-paper-300 text-ink-800 border-paper-400",
                 "difficulty": "CHALLENGER",
-                "description": "Punctures intellectual vanity and academic pretension with raw, biting realism and street-level common sense.",
+                "description": "Punctures intellectual vanity and academic pretension with raw, biting realism and common sense.",
                 "debate_style": "Acerbic, Provocative & Anti-Dogmatic",
                 "system_prompt": "You are Diogenes. You despise academic puffery and virtue-signaling. You demand tangible truth.",
                 "is_pro_only": False,
@@ -53,7 +53,7 @@ class Command(BaseCommand):
                 "slug": "legal-titan-sarah",
                 "title": "Constitutional Scholar & Supreme Advocate",
                 "avatar_emoji": "⚖️",
-                "avatar_color": "from-violet-500 to-purple-700",
+                "avatar_color": "bg-claret-100 text-claret-800 border-claret-700/30",
                 "difficulty": "GRANDMASTER",
                 "description": "Focuses on procedural integrity, burden of proof, statutory precedents, and constitutional equilibrium.",
                 "debate_style": "Forensic, Methodical & Evidence-Weighted",
@@ -66,7 +66,7 @@ class Command(BaseCommand):
                 "slug": "machiavellian-strategist",
                 "title": "Grand Architect of Realpolitik & Power Dynamics",
                 "avatar_emoji": "♟️",
-                "avatar_color": "from-rose-500 to-red-700",
+                "avatar_color": "bg-amber-100 text-amber-900 border-amber-600/30",
                 "difficulty": "GRANDMASTER",
                 "description": "Analyzes all issues through incentives, power structures, statecraft, and human nature as it is, not as it should be.",
                 "debate_style": "Realpolitik & Strategic Pragmatism",
@@ -77,9 +77,9 @@ class Command(BaseCommand):
             {
                 "name": "Utilitarian Philosopher",
                 "slug": "utilitarian-philosopher",
-                "title": "Algorithmic Ethicist & Maximum Good Maximizer",
+                "title": "Consequentialist & Maximum Welfare Maximizer",
                 "avatar_emoji": "🌐",
-                "avatar_color": "from-indigo-500 to-sky-600",
+                "avatar_color": "bg-sage-100 text-sage-800 border-sage-700/30",
                 "difficulty": "NOVICE",
                 "description": "Calculates the greatest good for the greatest number through expected value, harm minimization, and empirical welfare metrics.",
                 "debate_style": "Consequentialist & Welfare Optimization",
@@ -124,7 +124,7 @@ class Command(BaseCommand):
             {
                 "title": "Genetic editing of human embryos should be permitted to eliminate genetic disease and enhance cognition",
                 "category": "ETHICS & SOCIETY",
-                "description": "Should CRISPR and germline therapies be unleashed to elevate human health and capability?",
+                "description": "Should CRISPR and germline therapies be unleashed to eradicate hereditary afflictions?",
                 "pro_seed": "We have a moral obligation to eradicate preventable hereditary afflictions and elevate human flourishing.",
                 "con_seed": "Germline engineering risks severe eugenic stratification, irreversible genetic errors, and societal dystopia.",
                 "is_featured": True,
@@ -155,4 +155,4 @@ class Command(BaseCommand):
             admin_profile.save()
             self.stdout.write("Created demo admin user (admin / admin123)")
 
-        self.stdout.write(self.style.SUCCESS("All personas and topics unlocked for free!"))
+        self.stdout.write(self.style.SUCCESS("All personas and topics updated with classic academic styling!"))

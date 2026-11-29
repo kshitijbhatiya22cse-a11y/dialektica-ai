@@ -1,65 +1,65 @@
 {% extends 'base.html' %}
 
-{% block title %}Colosseum: {{ session.persona_1.name }} vs {{ session.persona_2.name }} | Dialectica AI{% endblock %}
+{% block title %}Exhibition: {{ session.persona_1.name }} vs {{ session.persona_2.name }} | Dialectica{% endblock %}
 
 {% block content %}
 <div class="max-w-5xl mx-auto px-4 lg:px-8 py-8" x-data="{ advancing: false }">
 
     <!-- Spectator Header -->
-    <div class="rounded-3xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 mb-8 relative overflow-hidden shadow-2xl">
-        <div class="flex items-center justify-between mb-4">
-            <span class="px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/80 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                AI vs AI Colosseum
+    <div class="rounded-xl bg-paper-50 border border-paper-300 p-6 sm:p-8 mb-8 shadow-xs">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-paper-200">
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider bg-paper-200 text-ink-700 border border-paper-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-bronze-600 animate-pulse"></span>
+                Bilateral Fellow Exhibition
             </span>
-            <span class="text-xs text-slate-500 font-mono">MATCH #{{ session.id }}</span>
+            <span class="text-xs text-ink-500 font-mono">DISPUTE #{{ session.id }}</span>
         </div>
 
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug mb-6">
-            "{{ session.display_topic }}"
+        <h1 class="text-2xl sm:text-3xl font-editorial font-bold text-navy-900 leading-snug mb-6">
+            &ldquo;{{ session.display_topic }}&rdquo;
         </h1>
 
         <!-- Both Personas Clash Bar -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-800/80">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-paper-200">
             <!-- Persona 1 -->
-            <div class="flex items-center space-x-3.5 p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br {{ session.persona_1.avatar_color }} flex items-center justify-center text-2xl shadow-md">
+            <div class="flex items-center space-x-3.5 p-3 rounded-lg bg-paper-100 border border-paper-300">
+                <div class="w-10 h-10 rounded border border-paper-300 {{ session.persona_1.avatar_color }} flex items-center justify-center text-xl">
                     {{ session.persona_1.avatar_emoji }}
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-bold text-white text-sm">{{ session.persona_1.name }}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                            PRO
+                        <span class="font-editorial font-bold text-navy-900 text-sm">{{ session.persona_1.name }}</span>
+                        <span class="text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase bg-sage-100 text-sage-800 border border-sage-700/30">
+                            AFF
                         </span>
                     </div>
-                    <span class="text-xs text-violet-400">{{ session.persona_1.title }}</span>
+                    <span class="text-xs text-bronze-700 font-serif italic">{{ session.persona_1.title }}</span>
                 </div>
             </div>
 
             <!-- Persona 2 -->
-            <div class="flex items-center space-x-3.5 p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br {{ session.persona_2.avatar_color }} flex items-center justify-center text-2xl shadow-md">
+            <div class="flex items-center space-x-3.5 p-3 rounded-lg bg-paper-100 border border-paper-300">
+                <div class="w-10 h-10 rounded border border-paper-300 {{ session.persona_2.avatar_color }} flex items-center justify-center text-xl">
                     {{ session.persona_2.avatar_emoji }}
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-bold text-white text-sm">{{ session.persona_2.name }}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/30">
-                            CON
+                        <span class="font-editorial font-bold text-navy-900 text-sm">{{ session.persona_2.name }}</span>
+                        <span class="text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase bg-claret-100 text-claret-800 border border-claret-700/30">
+                            NEG
                         </span>
                     </div>
-                    <span class="text-xs text-rose-400">{{ session.persona_2.title }}</span>
+                    <span class="text-xs text-claret-800 font-serif italic">{{ session.persona_2.title }}</span>
                 </div>
             </div>
         </div>
 
         <!-- Round Indicator -->
-        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-400 font-mono">{{ session.round_name }}</span>
+        <div class="mt-6 pt-4 border-t border-paper-200 flex items-center justify-between">
+            <span class="text-xs font-editorial font-bold text-navy-900 uppercase tracking-widest">{{ session.round_name }}</span>
             <div class="flex items-center gap-1.5">
                 {% for r in "1234"|make_list %}
-                <div class="w-6 h-1.5 rounded-full {% if session.current_round > forloop.counter or session.status == 'COMPLETED' %}bg-cyan-500{% elif session.current_round == forloop.counter %}bg-cyan-400 animate-pulse{% else %}bg-slate-800{% endif %}"></div>
+                <div class="w-6 h-1 rounded-full {% if session.current_round > forloop.counter or session.status == 'COMPLETED' %}bg-navy-900{% elif session.current_round == forloop.counter %}bg-bronze-600 animate-pulse{% else %}bg-paper-300{% endif %}"></div>
                 {% endfor %}
             </div>
         </div>
@@ -68,44 +68,44 @@
     <!-- Speech Transcripts -->
     <div class="space-y-6 mb-10">
         {% for r in rounds %}
-        <div class="rounded-2xl p-6 transition-all border 
-            {% if r.speaker == 'AI_1' %}bg-slate-900/60 border-cyan-500/30 mr-6
-            {% else %}bg-slate-925/80 border-rose-500/30 ml-6{% endif %}">
+        <div class="rounded-lg p-6 bg-paper-50 border border-paper-300 shadow-xs
+            {% if r.speaker == 'AI_1' %}border-l-4 border-l-navy-900 mr-6
+            {% else %}border-l-4 border-l-claret-700 ml-6{% endif %}">
             
-            <div class="flex items-center justify-between mb-3.5">
+            <div class="flex items-center justify-between mb-3.5 pb-2 border-b border-paper-200">
                 <div class="flex items-center space-x-2.5">
                     <span class="text-lg">
                         {% if r.speaker == 'AI_1' %}{{ session.persona_1.avatar_emoji }}{% else %}{{ session.persona_2.avatar_emoji }}{% endif %}
                     </span>
-                    <span class="font-bold text-white text-sm">{{ r.speaker_name }}</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded font-bold
-                        {% if r.stance == 'PRO' %}bg-cyan-500/20 text-cyan-300 border border-cyan-500/30
-                        {% else %}bg-rose-500/20 text-rose-300 border border-rose-500/30{% endif %}">
+                    <span class="font-editorial font-bold text-navy-900 text-base">{{ r.speaker_name }}</span>
+                    <span class="text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase
+                        {% if r.stance == 'PRO' %}bg-sage-100 text-sage-800 border border-sage-700/30
+                        {% else %}bg-claret-100 text-claret-800 border border-claret-700/30{% endif %}">
                         {{ r.stance }}
                     </span>
                 </div>
 
-                <span class="text-xs text-slate-500 font-mono">Round {{ r.round_number }}</span>
+                <span class="text-xs text-ink-500 font-mono">Round {{ r.round_number }}</span>
             </div>
 
-            <div class="text-slate-200 text-sm leading-relaxed whitespace-pre-line mb-3 font-normal">
+            <div class="text-ink-800 text-sm leading-relaxed whitespace-pre-line mb-3 font-serif">
                 {{ r.content }}
             </div>
 
             {% if r.detected_fallacies %}
-            <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
-                <span class="text-[10px] font-semibold text-amber-400">Rhetoric Note:</span>
+            <div class="pt-3 border-t border-paper-200 flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-mono uppercase text-claret-800 font-semibold">Advisory:</span>
                 {% for f in r.detected_fallacies %}
-                <span title="{{ f.explanation }}" class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-mono cursor-help">
-                    ⚠ {{ f.name }}
+                <span title="{{ f.explanation }}" class="px-2 py-0.5 rounded bg-claret-100 text-claret-800 border border-claret-700/20 text-[10px] font-mono cursor-help">
+                    &para; {{ f.name }}
                 </span>
                 {% endfor %}
             </div>
             {% endif %}
         </div>
         {% empty %}
-        <div class="text-center py-12 text-slate-400 text-sm bg-slate-900/30 rounded-2xl border border-slate-800">
-            The spectator colosseum is silent. Click below to launch Round 1!
+        <div class="text-center py-12 text-ink-500 text-sm font-serif bg-paper-50 rounded-lg border border-paper-300">
+            The disputants have taken their places. Click below to begin the debate.
         </div>
         {% endfor %}
     </div>
@@ -116,21 +116,21 @@
         <form method="POST" action="{% url 'step_spectator_round' session.id %}" @submit="advancing = true">
             {% csrf_token %}
             <button type="submit" :disabled="advancing"
-                    class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 via-indigo-600 to-violet-600 hover:from-cyan-500 hover:to-violet-500 text-white font-bold text-sm shadow-xl shadow-cyan-600/30 transition-all flex items-center gap-2">
-                <span x-show="!advancing">Trigger {{ session.round_name }}</span>
+                    class="px-8 py-3 rounded bg-navy-900 hover:bg-navy-800 text-paper-50 font-semibold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center gap-2">
+                <span x-show="!advancing">Advance to {{ session.round_name }}</span>
                 <span x-show="advancing" class="flex items-center gap-2">
-                    <svg class="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-                    <span>Simulating Dialectic Clash...</span>
+                    <svg class="animate-spin h-3.5 w-3.5 text-paper-50" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+                    <span>Disputants Deliberating...</span>
                 </span>
-                <i data-lucide="play" class="w-4 h-4" x-show="!advancing"></i>
+                <i data-lucide="play" class="w-3.5 h-3.5 text-bronze-500" x-show="!advancing"></i>
             </button>
         </form>
     </div>
     {% else %}
     <div class="text-center py-8">
-        <a href="{% url 'debate_detail' session.id %}" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-bold text-sm shadow-xl transition-all inline-flex items-center gap-2">
-            <span>View Final Chief Justice Adjudication</span>
-            <i data-lucide="award" class="w-4 h-4"></i>
+        <a href="{% url 'debate_detail' session.id %}" class="px-7 py-3 rounded bg-navy-900 hover:bg-navy-800 text-paper-50 font-semibold text-xs uppercase tracking-wider shadow-sm transition-all inline-flex items-center gap-2">
+            <span>Examine Tribunal Verdict</span>
+            <i data-lucide="award" class="w-4 h-4 text-bronze-500"></i>
         </a>
     </div>
     {% endif %}

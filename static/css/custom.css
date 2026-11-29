@@ -1,8 +1,25 @@
-/* Dialectica AI Custom Styles */
-.glow-effect {
-    box-shadow: 0 0 25px -5px rgba(124, 58, 237, 0.3);
+/* Dialectica Editorial Styling - Oxford Union Theme */
+.font-editorial {
+    font-family: 'Newsreader', Georgia, serif;
+    font-feature-settings: "liga", "kern";
 }
 
-.radar-glow {
-    filter: drop-shadow(0 0 15px rgba(99, 102, 241, 0.25));
+.paper-card {
+    background-color: #FAF8F5;
+    border: 1px solid #EBE5DC;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.paper-card:hover {
+    border-color: #DDD5C7;
+}
+
+/* Subtle editorial drop cap if needed */
+.drop-cap::first-letter {
+    font-size: 300%;
+    float: left;
+    margin-right: 0.125em;
+    line-height: 0.8;
+    font-family: 'Newsreader', Georgia, serif;
+    color: #0C1626;
 }

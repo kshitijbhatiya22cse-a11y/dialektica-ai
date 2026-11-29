@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ session.display_topic|truncatechars:45 }} | Dialectica AI Verdict{% endblock %}
+{% block title %}{{ session.display_topic|truncatechars:45 }} | Tribunal Decree{% endblock %}
 
 {% block content %}
 <div class="max-w-5xl mx-auto px-4 lg:px-8 py-8" x-data="{
@@ -25,82 +25,81 @@
 }">
 
     <!-- Top Navigation & Share -->
-    <div class="flex items-center justify-between mb-6">
-        <a href="{% url 'community_arena' %}" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white">
+    <div class="flex items-center justify-between mb-6 pb-3 border-b border-paper-300">
+        <a href="{% url 'community_arena' %}" class="inline-flex items-center gap-1.5 text-xs text-ink-600 hover:text-navy-900 font-mono uppercase tracking-wider">
             <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-            <span>Back to Community Duels</span>
+            <span>Return to Registry</span>
         </a>
 
         <div class="flex items-center gap-3">
-            <button @click="toggleUpvote()" :class="upvoted ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'"
-                    class="px-3.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all">
-                <i data-lucide="heart" class="w-3.5 h-3.5" :class="upvoted ? 'fill-rose-400 text-rose-400' : ''"></i>
+            <button @click="toggleUpvote()" :class="upvoted ? 'bg-claret-100 text-claret-800 border-claret-700/40' : 'bg-paper-50 text-ink-600 border-paper-300 hover:text-navy-900'"
+                    class="px-3 py-1.5 rounded border text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all">
+                <i data-lucide="heart" class="w-3.5 h-3.5" :class="upvoted ? 'fill-claret-700 text-claret-700' : ''"></i>
                 <span x-text="upvoteCount">0</span>
             </button>
 
-            <button @click="copyLink()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors">
+            <button @click="copyLink()" class="px-3 py-1.5 rounded bg-paper-50 border border-paper-300 hover:border-paper-400 text-xs font-mono uppercase tracking-wider text-ink-700 flex items-center gap-1.5 transition-colors">
                 <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                <span x-text="copied ? 'Copied!' : 'Share Duel'"></span>
+                <span x-text="copied ? 'Copied' : 'Share Decree'"></span>
             </button>
         </div>
     </div>
 
-    <!-- Match Title Header -->
+    <!-- Title Header -->
     <div class="mb-8">
         <div class="flex items-center gap-2 mb-2">
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-violet-950 text-violet-300 border border-violet-800">
-                OFFICIAL ADJUDICATION
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-paper-200 text-bronze-700 border border-paper-300">
+                OFFICIAL DECREE OF THE TRIBUNAL
             </span>
-            <span class="text-xs text-slate-500 font-mono">{{ session.created_at|date:"M d, Y" }}</span>
+            <span class="text-xs text-ink-500 font-mono">{{ session.created_at|date:"M d, Y" }}</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-            "{{ session.display_topic }}"
+        <h1 class="text-3xl sm:text-4xl font-editorial font-bold text-navy-900 leading-tight">
+            &ldquo;{{ session.display_topic }}&rdquo;
         </h1>
     </div>
 
     {% if judgement %}
-    <!-- Chief Justice Verdict Showcase -->
-    <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-925 to-slate-950 border border-violet-500/30 p-6 sm:p-10 mb-10 shadow-2xl relative overflow-hidden">
-        <div class="absolute -top-12 -right-12 w-64 h-64 bg-violet-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
+    <!-- Chief Justice Verdict Certificate -->
+    <div class="rounded-xl bg-paper-50 border border-paper-300 p-6 sm:p-10 mb-10 shadow-xs relative overflow-hidden">
+        
         <!-- Winner Banner -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-8 border-b border-slate-800">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-paper-300">
             <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-600 flex items-center justify-center text-3xl shadow-lg shadow-amber-500/20">
-                    🏆
+                <div class="w-14 h-14 rounded bg-navy-900 text-bronze-500 flex items-center justify-center text-2xl shadow-xs">
+                    ⚖️
                 </div>
                 <div>
-                    <span class="text-xs font-bold text-amber-400 uppercase tracking-widest block">Tribunal Decision</span>
-                    <h2 class="text-2xl font-black text-white">
-                        Winner: <span class="text-violet-300">{{ judgement.winner_name }}</span>
+                    <span class="text-[10px] font-mono font-bold text-bronze-700 uppercase tracking-widest block">Tribunal Award</span>
+                    <h2 class="text-2xl font-editorial font-bold text-navy-900">
+                        Victor: <span class="italic text-bronze-700">{{ judgement.winner_name }}</span>
                     </h2>
-                    <span class="text-xs text-slate-400 mt-0.5 block">
+                    <span class="text-xs text-ink-600 font-serif mt-0.5 block">
                         {{ judgement.verdict_title }}
                     </span>
                 </div>
             </div>
 
             <!-- Score Pill -->
-            <div class="flex items-center gap-3 bg-slate-950/80 px-5 py-3 rounded-2xl border border-slate-800 font-mono">
+            <div class="flex items-center gap-4 bg-paper-100 px-5 py-3 rounded border border-paper-300 font-mono">
                 <div class="text-center">
-                    <div class="text-2xl font-extrabold text-violet-400">{{ judgement.speaker_1_total_score }}</div>
-                    <div class="text-[10px] text-slate-400">{{ judgement.speaker_1_name|truncatechars:12 }}</div>
+                    <div class="text-2xl font-editorial font-bold text-navy-900">{{ judgement.speaker_1_total_score }}</div>
+                    <div class="text-[10px] text-ink-500 uppercase tracking-wider">{{ judgement.speaker_1_name|truncatechars:12 }}</div>
                 </div>
-                <div class="text-sm font-bold text-slate-600">vs</div>
+                <div class="text-xs font-serif italic text-ink-400">to</div>
                 <div class="text-center">
-                    <div class="text-2xl font-extrabold text-cyan-400">{{ judgement.speaker_2_total_score }}</div>
-                    <div class="text-[10px] text-slate-400">{{ judgement.speaker_2_name|truncatechars:12 }}</div>
+                    <div class="text-2xl font-editorial font-bold text-bronze-700">{{ judgement.speaker_2_total_score }}</div>
+                    <div class="text-[10px] text-ink-500 uppercase tracking-wider">{{ judgement.speaker_2_name|truncatechars:12 }}</div>
                 </div>
             </div>
         </div>
 
-        <!-- Radar Chart & Summary Critique Grid -->
+        <!-- Radar Chart & Critique Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-8">
             <!-- Radar Chart -->
-            <div class="bg-slate-950/60 p-6 rounded-2xl border border-slate-800/80 flex flex-col items-center">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4 self-start flex items-center gap-1.5">
-                    <i data-lucide="activity" class="w-4 h-4 text-violet-400"></i>
-                    <span>Dialectic 5-Dimensional Radar</span>
+            <div class="bg-paper-100 p-6 rounded border border-paper-300 flex flex-col items-center">
+                <h4 class="text-[10px] font-mono font-bold uppercase tracking-widest text-navy-900 mb-4 self-start flex items-center gap-1.5">
+                    <i data-lucide="compass" class="w-4 h-4 text-bronze-600"></i>
+                    <span>Dialectic 5-Dimensional Evaluation</span>
                 </h4>
                 <div class="w-full max-w-sm aspect-square relative">
                     <canvas id="radarChart"></canvas>
@@ -110,26 +109,26 @@
             <!-- Verdict Text & Insights -->
             <div class="flex flex-col justify-between space-y-6">
                 <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                        <i data-lucide="scale" class="w-4 h-4 text-amber-400"></i>
-                        <span>Summary Judgement</span>
+                    <h4 class="text-[10px] font-mono font-bold uppercase tracking-widest text-navy-900 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="scale" class="w-4 h-4 text-bronze-600"></i>
+                        <span>Summary Adjudication</span>
                     </h4>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                    <p class="text-ink-800 text-sm font-serif leading-relaxed mb-4">
                         {{ judgement.summary_verdict }}
                     </p>
 
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                        <i data-lucide="file-text" class="w-4 h-4 text-cyan-400"></i>
-                        <span>Detailed Tribunal Critique</span>
+                    <h4 class="text-[10px] font-mono font-bold uppercase tracking-widest text-navy-900 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="book-open" class="w-4 h-4 text-bronze-600"></i>
+                        <span>Detailed Tribunal Record</span>
                     </h4>
-                    <div class="text-slate-300 text-xs leading-relaxed whitespace-pre-line bg-slate-950/50 p-4 rounded-xl border border-slate-800">
+                    <div class="text-ink-700 text-xs font-serif leading-relaxed whitespace-pre-line bg-paper-100 p-4 rounded border border-paper-300">
                         {{ judgement.detailed_critique }}
                     </div>
                 </div>
 
                 {% if judgement.key_takeaway %}
-                <div class="p-4 rounded-xl bg-violet-950/30 border border-violet-800/40 text-xs text-violet-200">
-                    <span class="font-bold text-violet-300 block mb-1">Key Dialectic Takeaway:</span>
+                <div class="p-4 rounded bg-paper-200 border-l-4 border-l-navy-900 text-xs text-ink-800 font-serif">
+                    <span class="font-editorial font-bold text-navy-900 block mb-0.5">Philosophic Takeaway:</span>
                     {{ judgement.key_takeaway }}
                 </div>
                 {% endif %}
@@ -138,19 +137,19 @@
 
         <!-- Fallacy Audit Table -->
         {% if judgement.fallacy_audit %}
-        <div class="mt-8 pt-6 border-t border-slate-800">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3 flex items-center gap-1.5">
-                <i data-lucide="shield-alert" class="w-4 h-4"></i>
-                <span>Fallacy & Rhetorical Vulnerability Audit</span>
+        <div class="mt-8 pt-6 border-t border-paper-300">
+            <h4 class="text-[10px] font-mono font-bold uppercase tracking-widest text-claret-800 mb-3 flex items-center gap-1.5">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                <span>Fallacy Docket & Evidentiary Deductions</span>
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {% for item in judgement.fallacy_audit %}
-                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs">
+                <div class="p-3 rounded bg-paper-100 border border-paper-300 text-xs">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="font-bold text-slate-200">{{ item.speaker }} (Round {{ item.round }})</span>
-                        <span class="text-amber-400 font-mono">{{ item.fallacy }}</span>
+                        <span class="font-editorial font-bold text-navy-900">{{ item.speaker }} (Round {{ item.round }})</span>
+                        <span class="text-claret-800 font-mono text-[11px]">&para; {{ item.fallacy }}</span>
                     </div>
-                    <div class="text-slate-400 text-[11px]">{{ item.impact }}</div>
+                    <div class="text-ink-600 font-serif text-[11px]">{{ item.impact }}</div>
                 </div>
                 {% endfor %}
             </div>
@@ -162,35 +161,35 @@
 
     <!-- Full Debate Transcript -->
     <div class="mb-12">
-        <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
-            <i data-lucide="scroll" class="w-5 h-5 text-indigo-400"></i>
-            <span>Complete 4-Round Transcript</span>
+        <h3 class="text-xl font-editorial font-bold text-navy-900 mb-6 flex items-center gap-2 pb-2 border-b border-paper-300">
+            <i data-lucide="scroll" class="w-4 h-4 text-bronze-600"></i>
+            <span>Complete Broadsheet Record</span>
         </h3>
 
         <div class="space-y-6">
             {% for r in rounds %}
-            <div class="rounded-2xl p-6 bg-slate-900/60 border border-slate-800/90">
-                <div class="flex items-center justify-between mb-3">
+            <div class="rounded-lg p-6 bg-paper-50 border border-paper-300 shadow-xs">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b border-paper-200">
                     <div class="flex items-center gap-2.5">
-                        <span class="font-bold text-white text-sm">{{ r.speaker_name }}</span>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded font-bold
-                            {% if r.stance == 'PRO' %}bg-cyan-500/20 text-cyan-300 border border-cyan-500/30
-                            {% else %}bg-rose-500/20 text-rose-300 border border-rose-500/30{% endif %}">
+                        <span class="font-editorial font-bold text-navy-900 text-base">{{ r.speaker_name }}</span>
+                        <span class="text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase
+                            {% if r.stance == 'PRO' %}bg-sage-100 text-sage-800 border border-sage-700/30
+                            {% else %}bg-claret-100 text-claret-800 border border-claret-700/30{% endif %}">
                             {{ r.stance }}
                         </span>
                     </div>
-                    <span class="text-xs font-mono text-slate-500">Round {{ r.round_number }}</span>
+                    <span class="text-xs font-mono text-ink-500">Round {{ r.round_number }}</span>
                 </div>
 
-                <div class="text-slate-300 text-sm leading-relaxed whitespace-pre-line mb-3 font-normal">
+                <div class="text-ink-800 text-sm leading-relaxed whitespace-pre-line mb-3 font-serif">
                     {{ r.content }}
                 </div>
 
                 {% if r.detected_fallacies %}
-                <div class="pt-2 border-t border-slate-800/60 flex flex-wrap gap-2">
+                <div class="pt-2 border-t border-paper-200 flex flex-wrap gap-2">
                     {% for f in r.detected_fallacies %}
-                    <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[10px] font-mono">
-                        ⚠ {{ f.name }}
+                    <span class="px-2 py-0.5 rounded bg-claret-100 text-claret-800 border border-claret-700/20 text-[10px] font-mono">
+                        &para; {{ f.name }}
                     </span>
                     {% endfor %}
                 </div>
@@ -201,12 +200,12 @@
     </div>
 
     <!-- Rematch / Challenge CTA -->
-    <div class="text-center py-10 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="{% url 'new_debate' %}" class="px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm shadow-lg shadow-violet-600/30 transition-all">
-            Launch New Duel
+    <div class="text-center py-10 border-t border-paper-300 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="{% url 'new_debate' %}" class="px-7 py-3 rounded bg-navy-900 hover:bg-navy-800 text-paper-50 font-semibold text-xs uppercase tracking-wider shadow-sm transition-all">
+            Convene Another Dispute
         </a>
-        <a href="{% url 'community_arena' %}" class="px-6 py-3 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-800 text-sm font-semibold transition-colors">
-            Browse More Duels
+        <a href="{% url 'community_arena' %}" class="px-6 py-3 rounded bg-paper-50 text-ink-800 hover:bg-paper-200 border border-paper-300 text-xs font-semibold uppercase tracking-wider transition-colors">
+            Examine Registry
         </a>
     </div>
 
@@ -222,7 +221,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const s1_metrics = {{ judgement.speaker_1_metrics|safe }};
     const s2_metrics = {{ judgement.speaker_2_metrics|safe }};
 
-    const labels = ['Logic & Coherence', 'Persuasiveness', 'Fallacy Resistance', 'Rhetoric & Eloquence', 'Rebuttal Precision'];
+    const labels = ['Logic & First Principles', 'Persuasiveness', 'Fallacy Resistance', 'Rhetorical Eloquence', 'Refutation Precision'];
 
     new Chart(ctx, {
         type: 'radar',
@@ -238,9 +237,9 @@ document.addEventListener("DOMContentLoaded", function() {
                         s1_metrics.rhetoric || 75,
                         s1_metrics.rebuttal || 80
                     ],
-                    backgroundColor: 'rgba(139, 92, 246, 0.25)',
-                    borderColor: 'rgba(139, 92, 246, 0.9)',
-                    pointBackgroundColor: '#8b5cf6',
+                    backgroundColor: 'rgba(12, 22, 38, 0.15)',
+                    borderColor: '#0C1626',
+                    pointBackgroundColor: '#0C1626',
                     borderWidth: 2
                 },
                 {
@@ -252,9 +251,9 @@ document.addEventListener("DOMContentLoaded", function() {
                         s2_metrics.rhetoric || 75,
                         s2_metrics.rebuttal || 80
                     ],
-                    backgroundColor: 'rgba(6, 182, 212, 0.2)',
-                    borderColor: 'rgba(6, 182, 212, 0.9)',
-                    pointBackgroundColor: '#06b6d4',
+                    backgroundColor: 'rgba(184, 134, 11, 0.15)',
+                    borderColor: '#A36F1E',
+                    pointBackgroundColor: '#A36F1E',
                     borderWidth: 2
                 }
             ]
@@ -262,11 +261,11 @@ document.addEventListener("DOMContentLoaded", function() {
         options: {
             scales: {
                 r: {
-                    angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
-                    grid: { color: 'rgba(255, 255, 255, 0.08)' },
+                    angleLines: { color: 'rgba(180, 170, 155, 0.4)' },
+                    grid: { color: 'rgba(180, 170, 155, 0.25)' },
                     pointLabels: {
-                        color: '#94a3b8',
-                        font: { size: 10, family: '"Plus Jakarta Sans", sans-serif' }
+                        color: '#2C2825',
+                        font: { size: 10, family: '"Plus Jakarta Sans", sans-serif', weight: '600' }
                     },
                     suggestedMin: 40,
                     suggestedMax: 100,
@@ -276,8 +275,8 @@ document.addEventListener("DOMContentLoaded", function() {
             plugins: {
                 legend: {
                     labels: {
-                        color: '#cbd5e1',
-                        font: { size: 11, family: '"Plus Jakarta Sans", sans-serif' }
+                        color: '#1A1816',
+                        font: { size: 11, family: '"Plus Jakarta Sans", sans-serif', weight: '600' }
                     }
                 }
             }
