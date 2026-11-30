@@ -123,10 +123,10 @@ class DebateSession(models.Model):
     def round_name(self):
         names = {
             1: "Round 1: Opening Arguments",
-            2: "Round 2: Rebuttal & Critique",
+            2: "Round 2: Rebuttal & Counter-Points",
             3: "Round 3: Cross-Examination",
             4: "Round 4: Closing Statements",
-            5: "Final: Chief Justice Adjudication"
+            5: "Final Verdict & Scorecard"
         }
         return names.get(self.current_round, f"Round {self.current_round}")
 

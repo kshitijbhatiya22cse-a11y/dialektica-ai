@@ -1,6 +1,6 @@
 <nav class="sticky top-0 z-50 bg-paper-50/95 backdrop-blur-md border-b border-paper-300 px-4 lg:px-8 py-3.5 transition-all">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
-        <!-- Scholarly Masthead Logo -->
+        <!-- Logo -->
         <a href="{% url 'home' %}" class="flex items-center space-x-3 group">
             <div class="w-9 h-9 rounded-md bg-navy-900 text-bronze-500 flex items-center justify-center shadow-sm group-hover:bg-navy-800 transition-colors">
                 <i data-lucide="scale" class="w-5 h-5"></i>
@@ -9,21 +9,21 @@
                 <span class="text-xl font-editorial font-bold tracking-tight text-navy-900 flex items-center gap-1.5 leading-none">
                     DIALECTICA
                 </span>
-                <span class="text-[9px] text-ink-500 block uppercase font-mono tracking-widest mt-0.5">THE OXFORD AI UNION</span>
+                <span class="text-[9px] text-ink-500 block uppercase font-mono tracking-widest mt-0.5">THE AI DEBATE ARENA</span>
             </div>
         </a>
 
         <!-- Center Nav Links -->
         <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
             <a href="{% url 'home' %}" class="px-3.5 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider text-ink-700 hover:text-navy-900 hover:bg-paper-200 transition-colors">
-                Chamber
+                Arena
             </a>
             <a href="{% url 'community_arena' %}" class="px-3.5 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider text-ink-700 hover:text-navy-900 hover:bg-paper-200 transition-colors flex items-center gap-1.5">
-                <i data-lucide="scroll" class="w-3.5 h-3.5 text-bronze-600"></i>
-                <span>Dispute Registry</span>
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-bronze-600"></i>
+                <span>Explore Debates</span>
             </a>
             <a href="{% url 'new_debate' %}" class="px-3.5 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider text-ink-700 hover:text-navy-900 hover:bg-paper-200 transition-colors">
-                Convened Match
+                Start a Debate
             </a>
         </div>
 
@@ -36,22 +36,22 @@
                     </div>
                     <div class="text-left hidden sm:block">
                         <span class="text-xs font-semibold text-ink-900 block leading-none">{{ user.username }}</span>
-                        <span class="text-[9px] text-ink-500 uppercase tracking-wider font-mono">Fellow</span>
+                        <span class="text-[9px] text-ink-500 uppercase tracking-wider font-mono">Profile</span>
                     </div>
                 </a>
                 <a href="{% url 'new_debate' %}" class="hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-md bg-navy-900 hover:bg-navy-800 text-paper-50 font-medium text-xs tracking-wide shadow-sm transition-colors">
                     <i data-lucide="plus" class="w-3.5 h-3.5 text-bronze-500"></i>
-                    <span>New Dispute</span>
+                    <span>New Debate</span>
                 </a>
                 <a href="{% url 'logout' %}" title="Log Out" class="p-2 text-ink-500 hover:text-claret-700 rounded-md hover:bg-paper-200 transition-colors">
                     <i data-lucide="log-out" class="w-4 h-4"></i>
                 </a>
             {% else %}
                 <a href="{% url 'login' %}" class="px-3.5 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider text-ink-700 hover:text-navy-900 hover:bg-paper-200 transition-colors">
-                    Sign In
+                    Log In
                 </a>
                 <a href="{% url 'register' %}" class="px-3.5 py-1.5 rounded-md bg-navy-900 hover:bg-navy-800 text-paper-50 font-semibold text-xs tracking-wide shadow-sm transition-colors">
-                    Join Society
+                    Sign Up Free
                 </a>
             {% endif %}
         </div>

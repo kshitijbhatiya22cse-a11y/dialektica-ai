@@ -13,7 +13,7 @@ class AccountsViewsTests(TestCase):
         resp = self.client.get(reverse('dashboard'))
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "testuser")
-        self.assertContains(resp, "Full Fellow")
+        self.assertContains(resp, "Unlimited")
 
     def test_dashboard_redirects_unauthenticated(self):
         resp = self.client.get(reverse('dashboard'))

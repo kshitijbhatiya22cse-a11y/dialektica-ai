@@ -147,11 +147,11 @@ def _simulate_dialectic_speech(session, round_number, persona, stance, prior_rou
             )
         elif is_legal:
             speech = (
-                f"Ladies and gentlemen of the dialectic tribunal. We stand on the question: \"{topic}\". "
-                f"The burden of proof in this arena requires demonstrable evidence, causal links, and institutional sustainability. "
-                f"Standing for the {stance_text}, the record demonstrates three foundational pillars: constitutional proportionality, "
-                f"risk distribution across key stakeholders, and empirical precedent. "
-                f"Any competing proposition will buckle under scrutiny once we examine cross-border jurisdictional realities and second-order liabilities. "
+                f"Ladies and gentlemen, we are here to debate: \"{topic}\". "
+                f"In this debate, strong arguments require clear evidence, sound logic, and practical real-world impact. "
+                f"Standing for the {stance_text}, our case rests on three solid pillars: proven precedent, "
+                f"fair balance of risks, and measurable real-world outcomes. "
+                f"Any competing argument will break down under careful examination once we look at long-term consequences and accountability. "
                 f"The affirmative case is rock-solid."
             )
         else:
@@ -221,21 +221,21 @@ def _simulate_dialectic_speech(session, round_number, persona, stance, prior_rou
             )
         else:
             speech = (
-                f"Under rigorous cross-examination, the opposing structure begins to disintegrate. "
-                f"Consider the paradox at the heart of their defense: they demand absolute certainty before taking action, "
-                f"yet living in an evolving world guarantees that complete certainty is an illusion. "
-                f"By demanding impossible standards of proof from my stance while exempting their own from empirical scrutiny, "
-                f"they commit a textbook double-standard. The adjudicators must note this tactical evasion."
+                f"Under close cross-examination, the opposing argument begins to fall apart. "
+                f"Consider the main contradiction at the heart of their defense: they demand absolute certainty before taking action, "
+                f"yet in the real world, 100% certainty is never possible. "
+                f"By demanding impossible standards of proof from my side while ignoring weaknesses in their own, "
+                f"they are using a clear double-standard. The judges should take note of this."
             )
 
     else:
         # Round 4: Closing Synthesis & Final Plea
         if is_socrates:
             speech = (
-                f"And so our dialectic circle reaches its culmination. We have journeyed through assertion, critique, and cross-examination. "
-                f"What remains unblemished? Not the loud passions, nor the clever turns of phrase, but the indestructible demand for logical harmony. "
-                f"The {stance_text} position has withstood every volley, demonstrating that truth does not fear the dialectic fire—it is refined by it. "
-                f"I place this inquiry into the hands of our impartial judges, confident that reason shall find its rightful home."
+                f"As we reach the final round of this debate, we have tested claims, counter-claims, and tough questions. "
+                f"What holds up in the end? Not emotional appeals or flashy rhetoric, but clear and consistent logic. "
+                f"The {stance_text} position has stood firm through every question, showing that truth welcomes tough debate. "
+                f"I place these arguments before the judges, confident that reason will prevail."
             )
         elif is_neo:
             speech = (
@@ -246,11 +246,11 @@ def _simulate_dialectic_speech(session, round_number, persona, stance, prior_rou
             )
         else:
             speech = (
-                f"In closing, let us review the debate ledger. "
-                f"Our side has consistently addressed the core question of \"{topic}\" with grounded premises, answered every counter-point, "
-                f"and revealed the underlying contradictions of the opposition. "
-                f"When the rhetoric is cleared away, the weight of logic, ethical proportionality, and practical wisdom stands decisively on our side. "
-                f"We respectfully rest our case and submit to the tribunal's judgement."
+                f"In closing, let us review the key points of this debate. "
+                f"Our side has consistently addressed the core question of \"{topic}\" with grounded facts, answered every counter-point, "
+                f"and pointed out the contradictions in the other side's case. "
+                f"When the debate is summed up, the balance of logic, fairness, and common sense points decisively our way. "
+                f"We rest our case and submit our arguments to the judges."
             )
 
     detected_fallacies = detect_fallacies_in_text(speech)
@@ -355,25 +355,25 @@ def _simulate_chief_justice_adjudication(session, rounds):
         margin = score_2 - score_1
 
     summary_verdict = (
-        f"After four intense rounds of dialectical cross-fire on \"{topic}\", "
-        f"the Tribunal of Dialectic Reason declares {winner_name} as the victor with a final composite score of "
-        f"{max(score_1, score_2)} against {min(score_1, score_2)} (victory margin: {margin} points). "
-        f"{winner_name} demonstrated superior composure in dismantling opposing premises during the Rebuttal and Cross-Examination phases."
+        f"After four rounds of debate on \"{topic}\", "
+        f"the judging panel awards the win to {winner_name} with a final score of "
+        f"{max(score_1, score_2)} to {min(score_1, score_2)} (win margin: {margin} points). "
+        f"{winner_name} showed stronger rebuttals and defended their core arguments more effectively under cross-examination."
     )
 
     detailed_critique = (
-        f"1. Opening Statements: Both contenders established compelling philosophical perimeters. "
-        f"{speaker_1_name} leaned heavily into systemic consequences, while {speaker_2_name} deployed foundational first principles.\n\n"
-        f"2. Rebuttal & Cross-Examination: The turning point of the match occurred in Round 2 and 3. "
-        f"{winner_name} successfully isolated a core assumption in the opponent's thesis, exposing an unstated empirical premise. "
-        f"Meanwhile, the runner-up relied somewhat more on rhetorical flair than grounded counter-evidence.\n\n"
-        f"3. Fallacy Audit: A total of {p1_fallacies + p2_fallacies} rhetorical tensions were logged across the match. "
-        f"Purity of logic was maintained remarkably high, placing this match in the top tier of dialectical exchanges."
+        f"1. Opening Arguments: Both sides delivered strong initial cases. "
+        f"{speaker_1_name} focused on practical outcomes, while {speaker_2_name} emphasized core principles.\n\n"
+        f"2. Rebuttals & Questions: The turning point came in Rounds 2 and 3. "
+        f"{winner_name} successfully identified and challenged key assumptions in the opponent's case. "
+        f"Meanwhile, the runner-up relied more on broad claims than concrete evidence.\n\n"
+        f"3. Logic & Fallacy Review: A total of {p1_fallacies + p2_fallacies} potential logical weaknesses were noted across the debate. "
+        f"Both debaters maintained a high standard of reasoning throughout."
     )
 
     key_takeaway = (
-        f"The decisive factor in this debate was rebuttal precision. In high-level dialectics, "
-        f"merely asserting positive truth is insufficient; one must directly deconstruct the opponent's counter-hypotheses."
+        f"The deciding factor was rebuttal accuracy. In competitive debate, "
+        f"making good points is only half the battle; debaters must also directly answer and dismantle their opponent's counter-arguments."
     )
 
     fallacy_audit = [

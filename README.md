@@ -13,19 +13,19 @@
 
 ### 1. Dual Match Modes
 - **Human vs AI Sparring:** Choose any topic, select your stance (PRO or CON), and duel an AI persona across 4 structured rounds:
-  1. *Round 1: Opening Salvo*
-  2. *Round 2: Rebuttal & Critique*
-  3. *Round 3: Cross-Examination & Edge Cases*
-  4. *Round 4: Closing Synthesis*
-- **AI vs AI Colosseum:** Spectate two intellectual titans (e.g., Socrates vs Techno-Optimist Neo) clash autonomously step-by-step.
+  1. *Round 1: Opening Arguments*
+  2. *Round 2: Rebuttal & Counter-Points*
+  3. *Round 3: Cross-Examination*
+  4. *Round 4: Closing Statements*
+- **AI vs AI Arena:** Spectate two intellectual titans (e.g., Socrates vs Techno-Optimist Neo) clash autonomously round by round.
 
-### 2. Autonomous AI Personas with Distinct Epistemologies
-- 🏛️ **Socrates of Athens:** Elenchus, inquisitive first-principles questioning.
-- 🚀 **Techno-Optimist Neo:** Exponential scaling curves, game theory, and empirical progress.
-- 🏮 **Diogenes the Cynic:** Acerbic, anti-dogmatic street realism that cuts through academic puffery.
-- ⚖️ **Legal Titan Sarah (Pro):** Constitutional law, statutory precedents, and strict burden of proof.
-- ♟️ **Machiavellian Strategist (Pro):** Realpolitik, leverage mechanics, and human nature as it is.
-- 🌐 **Utilitarian Philosopher:** Quantitative consequentialism and aggregate welfare optimization.
+### 2. Autonomous AI Personas with Distinct Styles
+- 🏛️ **Socrates of Athens:** Socratic method, first-principles questioning, and logic.
+- 🚀 **Techno-Optimist Neo:** Data-driven innovation, empirical progress, and future trends.
+- 🏮 **Diogenes the Cynic:** Direct, common-sense street realism that cuts through academic jargon.
+- ⚖️ **Legal Titan Sarah:** Evidence-based analysis, burden of proof, and legal precedents.
+- ♟️ **Machiavellian Strategist:** Realpolitik, incentive structures, and strategic pragmatism.
+- 🌐 **Utilitarian Philosopher:** Consequentialism, practical harm reduction, and measurable outcomes.
 
 ### 3. Real-Time Fallacy Radar
 Live scanning during every round to detect and highlight common informal and rhetorical fallacies:
@@ -36,19 +36,18 @@ Live scanning during every round to detect and highlight common informal and rhe
 - *Ad Hominem Undercurrents*
 - *Hasty Generalizations*
 
-### 4. Chief Justice Adjudication & 5-Dimension Radar Chart
-At the end of round 4, the tribunal scores both combatants on a 0–100 scale visualized via **Chart.js** across:
+### 4. Impartial AI Judge & 5-Dimension Radar Chart
+At the end of round 4, the judging panel scores both debaters on a 0–100 scale visualized via **Chart.js** across:
 1. **Logic & Coherence**
 2. **Persuasiveness & Flow**
 3. **Fallacy Resistance**
-4. **Rhetoric & Eloquence**
-5. **Rebuttal Precision**
+4. **Rhetoric & Clarity**
+5. **Rebuttal Accuracy**
 
-### 5. SaaS Monetization & Elo Ranking
-- **Free Sparrer ($0/mo):** 5 debates/day, Apprentice/Challenger personas, standard scoring.
-- **Pro Master ($19/mo):** Unlimited debates, Grandmasters unlocked, custom topic creation, deep fallacy audits, AI vs AI Colosseum.
-- **Socrates Elite ($49/mo):** Custom persona creation, team leaderboards, dedicated inference priority.
-- **Competitive Elo Rating System:** Win matches (+25), lose matches (-18), or draw (+3) to climb from *Apprentice* to *Socrates Sovereign*.
+### 5. 100% Free & Unlimited Access with Elo Ranking
+- **All Personas Unlocked:** Spar freely with any Grandmaster or Challenger persona with zero paywalls.
+- **Unlimited Debates:** No daily caps or credit limits.
+- **Competitive Elo Rating System:** Win matches (+25), lose matches (-18), or draw (+3) to climb the community leaderboard.
 
 ---
 

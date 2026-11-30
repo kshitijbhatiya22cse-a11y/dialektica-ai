@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 
-{% block title %}Fellow Dossier | Dialectica{% endblock %}
+{% block title %}Your Profile | Dialectica{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto px-4 lg:px-8 py-10">
 
-    <!-- Fellow Dossier Header Card -->
+    <!-- Profile Header Card -->
     <div class="rounded-xl bg-paper-50 border border-paper-300 p-6 sm:p-10 mb-10 shadow-xs">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-paper-200">
             <div class="flex items-center gap-5">
@@ -21,7 +21,7 @@
                     </div>
                     <p class="text-xs text-ink-600 font-serif italic mt-1">&ldquo;{{ profile.bio }}&rdquo;</p>
                     <span class="text-[10px] text-ink-500 font-mono mt-1.5 block">
-                        Inducted {{ request.user.date_joined|date:"F Y" }}
+                        Member since {{ request.user.date_joined|date:"F Y" }}
                     </span>
                 </div>
             </div>
@@ -30,7 +30,7 @@
             <div>
                 <a href="{% url 'new_debate' %}" class="px-5 py-2.5 rounded bg-navy-900 hover:bg-navy-800 text-paper-50 font-semibold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center gap-1.5">
                     <i data-lucide="scale" class="w-3.5 h-3.5 text-bronze-500"></i>
-                    <span>Convene Dispute</span>
+                    <span>Start New Debate</span>
                 </a>
             </div>
         </div>
@@ -38,27 +38,27 @@
         <!-- 4-Stat Grid -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 text-center sm:text-left">
             <div class="p-4 rounded bg-paper-100 border border-paper-300">
-                <div class="text-[10px] text-ink-500 uppercase tracking-widest font-mono font-bold">Elo Standing</div>
+                <div class="text-[10px] text-ink-500 uppercase tracking-widest font-mono font-bold">Elo Rating</div>
                 <div class="text-3xl font-editorial font-bold text-navy-900 mt-1">{{ profile.elo_rating }}</div>
                 <div class="text-[11px] text-ink-600 font-serif italic mt-0.5">{{ rank_title }}</div>
             </div>
 
             <div class="p-4 rounded bg-paper-100 border border-paper-300">
-                <div class="text-[10px] text-ink-500 uppercase tracking-widest font-mono font-bold">Honor Ratio</div>
+                <div class="text-[10px] text-ink-500 uppercase tracking-widest font-mono font-bold">Win Rate</div>
                 <div class="text-3xl font-editorial font-bold text-bronze-700 mt-1">{{ profile.win_rate }}%</div>
                 <div class="text-[11px] text-ink-600 font-mono mt-0.5">{{ profile.wins }}W / {{ profile.losses }}L / {{ profile.draws }}D</div>
             </div>
 
             <div class="p-4 rounded bg-paper-100 border border-paper-300">
-                <div class="text-[10px] text-ink-500 uppercase tracking-widest font-mono font-bold">Disputes Entered</div>
+                <div class="text-[10px] text-ink-500 uppercase tracking-widest font-mono font-bold">Debates Completed</div>
                 <div class="text-3xl font-editorial font-bold text-navy-900 mt-1">{{ profile.debates_count }}</div>
-                <div class="text-[11px] text-ink-600 font-serif italic mt-0.5">Formal Parliamentary Matches</div>
+                <div class="text-[11px] text-ink-600 font-serif italic mt-0.5">Total Matches</div>
             </div>
 
             <div class="p-4 rounded bg-paper-100 border border-paper-300">
-                <div class="text-[10px] text-ink-500 uppercase tracking-widest font-mono font-bold">Standing Privileges</div>
-                <div class="text-3xl font-editorial font-bold text-sage-800 mt-1">Full Fellow</div>
-                <div class="text-[11px] text-ink-600 font-serif italic mt-0.5">All Traditions Unlocked</div>
+                <div class="text-[10px] text-ink-500 uppercase tracking-widest font-mono font-bold">Debate Access</div>
+                <div class="text-3xl font-editorial font-bold text-sage-800 mt-1">Unlimited</div>
+                <div class="text-[11px] text-ink-600 font-serif italic mt-0.5">All AI Opponents Unlocked</div>
             </div>
         </div>
     </div>
@@ -68,15 +68,15 @@
         <div class="flex items-center justify-between mb-6 pb-3 border-b border-paper-200">
             <div>
                 <h3 class="text-lg font-editorial font-bold text-navy-900 flex items-center gap-2">
-                    <i data-lucide="book" class="w-4 h-4 text-bronze-600"></i>
-                    <span>Dispute Registry History</span>
+                    <i data-lucide="book-open" class="w-4 h-4 text-bronze-600"></i>
+                    <span>Your Debate History</span>
                 </h3>
-                <p class="text-xs text-ink-600 font-serif mt-0.5">Review previous transcripts, refutations, and tribunal decrees.</p>
+                <p class="text-xs text-ink-600 font-serif mt-0.5">Review your previous matches, transcripts, and judge's scorecards.</p>
             </div>
 
             <a href="{% url 'new_debate' %}" class="px-3.5 py-1.5 rounded bg-paper-200 hover:bg-paper-300 text-navy-900 font-semibold text-xs uppercase tracking-wider transition-colors border border-paper-300 flex items-center gap-1.5">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                <span>Convene Match</span>
+                <span>New Debate</span>
             </a>
         </div>
 
@@ -85,12 +85,12 @@
                 <thead>
                     <tr class="border-b border-paper-300 text-ink-500 uppercase font-mono tracking-wider text-[10px]">
                         <th class="pb-3 px-3">Date</th>
-                        <th class="pb-3 px-3">Proposition Paper</th>
-                        <th class="pb-3 px-3">Opposing Fellow</th>
-                        <th class="pb-3 px-3">Side</th>
+                        <th class="pb-3 px-3">Topic</th>
+                        <th class="pb-3 px-3">AI Opponent</th>
+                        <th class="pb-3 px-3">Stance</th>
                         <th class="pb-3 px-3">Status</th>
-                        <th class="pb-3 px-3">Decree</th>
-                        <th class="pb-3 px-3 text-right">Ledger</th>
+                        <th class="pb-3 px-3">Result</th>
+                        <th class="pb-3 px-3 text-right">Details</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-paper-200">
@@ -118,18 +118,18 @@
                         </td>
                         <td class="py-3 px-3 whitespace-nowrap font-mono text-[11px] font-bold">
                             {% if d.winner == 'USER' %}
-                                <span class="text-sage-800">VICTORY (+25)</span>
+                                <span class="text-sage-800">WIN (+25)</span>
                             {% elif d.winner == 'AI' %}
-                                <span class="text-claret-800">DEFEAT (-18)</span>
+                                <span class="text-claret-800">LOSS (-18)</span>
                             {% elif d.winner == 'DRAW' %}
                                 <span class="text-ink-600">DRAW (+3)</span>
                             {% else %}
-                                <span class="text-ink-400 font-normal font-serif italic">Pending</span>
+                                <span class="text-ink-400 font-normal font-serif italic">In Progress</span>
                             {% endif %}
                         </td>
                         <td class="py-3 px-3 text-right whitespace-nowrap">
                             {% if d.status == 'COMPLETED' %}
-                            <a href="{% url 'debate_detail' d.id %}" class="text-bronze-700 hover:text-navy-900 font-mono font-semibold uppercase text-[11px]">Examine &rarr;</a>
+                            <a href="{% url 'debate_detail' d.id %}" class="text-bronze-700 hover:text-navy-900 font-mono font-semibold uppercase text-[11px]">View Verdict &rarr;</a>
                             {% else %}
                             <a href="{% url 'arena' d.id %}" class="text-navy-900 hover:underline font-mono font-semibold uppercase text-[11px]">Resume &rarr;</a>
                             {% endif %}
@@ -138,7 +138,7 @@
                     {% empty %}
                     <tr>
                         <td colspan="7" class="py-10 text-center text-ink-500 font-serif italic">
-                            No disputes recorded in your ledger yet. Convene your first match above.
+                            No debates completed yet. Start your first match above!
                         </td>
                     </tr>
                     {% endfor %}

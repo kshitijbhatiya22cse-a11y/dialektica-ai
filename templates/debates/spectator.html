@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Exhibition: {{ session.persona_1.name }} vs {{ session.persona_2.name }} | Dialectica{% endblock %}
+{% block title %}AI Match: {{ session.persona_1.name }} vs {{ session.persona_2.name }} | Dialectica{% endblock %}
 
 {% block content %}
 <div class="max-w-5xl mx-auto px-4 lg:px-8 py-8" x-data="{ advancing: false }">
@@ -10,9 +10,9 @@
         <div class="flex items-center justify-between mb-4 pb-3 border-b border-paper-200">
             <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider bg-paper-200 text-ink-700 border border-paper-300 flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-bronze-600 animate-pulse"></span>
-                Bilateral Fellow Exhibition
+                AI vs AI Spectator Match
             </span>
-            <span class="text-xs text-ink-500 font-mono">DISPUTE #{{ session.id }}</span>
+            <span class="text-xs text-ink-500 font-mono">DEBATE #{{ session.id }}</span>
         </div>
 
         <h1 class="text-2xl sm:text-3xl font-editorial font-bold text-navy-900 leading-snug mb-6">
@@ -30,7 +30,7 @@
                     <div class="flex items-center gap-2">
                         <span class="font-editorial font-bold text-navy-900 text-sm">{{ session.persona_1.name }}</span>
                         <span class="text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase bg-sage-100 text-sage-800 border border-sage-700/30">
-                            AFF
+                            PRO
                         </span>
                     </div>
                     <span class="text-xs text-bronze-700 font-serif italic">{{ session.persona_1.title }}</span>
@@ -46,7 +46,7 @@
                     <div class="flex items-center gap-2">
                         <span class="font-editorial font-bold text-navy-900 text-sm">{{ session.persona_2.name }}</span>
                         <span class="text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase bg-claret-100 text-claret-800 border border-claret-700/30">
-                            NEG
+                            CON
                         </span>
                     </div>
                     <span class="text-xs text-claret-800 font-serif italic">{{ session.persona_2.title }}</span>
@@ -94,10 +94,10 @@
 
             {% if r.detected_fallacies %}
             <div class="pt-3 border-t border-paper-200 flex flex-wrap items-center gap-2">
-                <span class="text-[10px] font-mono uppercase text-claret-800 font-semibold">Advisory:</span>
+                <span class="text-[10px] font-mono uppercase text-claret-800 font-semibold">Fallacy Alert:</span>
                 {% for f in r.detected_fallacies %}
                 <span title="{{ f.explanation }}" class="px-2 py-0.5 rounded bg-claret-100 text-claret-800 border border-claret-700/20 text-[10px] font-mono cursor-help">
-                    &para; {{ f.name }}
+                    ⚠ {{ f.name }}
                 </span>
                 {% endfor %}
             </div>
@@ -105,7 +105,7 @@
         </div>
         {% empty %}
         <div class="text-center py-12 text-ink-500 text-sm font-serif bg-paper-50 rounded-lg border border-paper-300">
-            The disputants have taken their places. Click below to begin the debate.
+            The debaters are ready. Click below to start Round 1!
         </div>
         {% endfor %}
     </div>
@@ -117,10 +117,10 @@
             {% csrf_token %}
             <button type="submit" :disabled="advancing"
                     class="px-8 py-3 rounded bg-navy-900 hover:bg-navy-800 text-paper-50 font-semibold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center gap-2">
-                <span x-show="!advancing">Advance to {{ session.round_name }}</span>
+                <span x-show="!advancing">Run {{ session.round_name }}</span>
                 <span x-show="advancing" class="flex items-center gap-2">
                     <svg class="animate-spin h-3.5 w-3.5 text-paper-50" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-                    <span>Disputants Deliberating...</span>
+                    <span>Generating Arguments...</span>
                 </span>
                 <i data-lucide="play" class="w-3.5 h-3.5 text-bronze-500" x-show="!advancing"></i>
             </button>
@@ -129,7 +129,7 @@
     {% else %}
     <div class="text-center py-8">
         <a href="{% url 'debate_detail' session.id %}" class="px-7 py-3 rounded bg-navy-900 hover:bg-navy-800 text-paper-50 font-semibold text-xs uppercase tracking-wider shadow-sm transition-all inline-flex items-center gap-2">
-            <span>Examine Tribunal Verdict</span>
+            <span>View Final Judge's Verdict</span>
             <i data-lucide="award" class="w-4 h-4 text-bronze-500"></i>
         </a>
     </div>

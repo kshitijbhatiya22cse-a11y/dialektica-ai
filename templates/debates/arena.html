@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Chamber: {{ session.display_topic|truncatechars:40 }} | Dialectica{% endblock %}
+{% block title %}Debate: {{ session.display_topic|truncatechars:40 }} | Dialectica{% endblock %}
 
 {% block content %}
 <div class="max-w-5xl mx-auto px-4 lg:px-8 py-8" x-data="{
@@ -11,7 +11,7 @@
     }
 }">
 
-    <!-- Chamber Header -->
+    <!-- Arena Header Card -->
     <div class="rounded-xl bg-paper-50 border border-paper-300 p-6 sm:p-8 mb-8 shadow-xs">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-paper-200">
             <div class="flex items-center gap-2">
@@ -19,11 +19,11 @@
                     {% if session.status == 'ACTIVE' %}bg-sage-100 text-sage-800 border-sage-700/30{% else %}bg-paper-200 text-ink-600 border-paper-300{% endif %}">
                     {{ session.status }}
                 </span>
-                <span class="text-xs text-ink-500 font-mono">DISPUTE #{{ session.id }}</span>
+                <span class="text-xs text-ink-500 font-mono">DEBATE #{{ session.id }}</span>
             </div>
             
             <a href="{% url 'debate_detail' session.id %}" class="text-xs font-mono font-semibold text-bronze-700 hover:text-navy-900 flex items-center gap-1 uppercase tracking-wider">
-                <span>Tribunal Ledger</span>
+                <span>View Full Transcript</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             </a>
         </div>
@@ -32,28 +32,28 @@
             &ldquo;{{ session.display_topic }}&rdquo;
         </h1>
 
-        <!-- Combatant VS Bar -->
+        <!-- Debaters VS Bar -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-paper-200">
-            <!-- User Contender -->
+            <!-- User Debater -->
             <div class="flex items-center space-x-3.5 p-3 rounded-lg bg-paper-100 border border-paper-300">
                 <div class="w-10 h-10 rounded bg-navy-900 text-paper-50 flex items-center justify-center font-editorial font-bold text-lg">
-                    {% if session.user %}{{ session.user.username|slice:":1"|upper }}{% else %}H{% endif %}
+                    {% if session.user %}{{ session.user.username|slice:":1"|upper }}{% else %}You{% endif %}
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="font-editorial font-bold text-navy-900 text-sm">
-                            {% if session.user %}{{ session.user.username }}{% else %}Human Fellow{% endif %}
+                            {% if session.user %}{{ session.user.username }}{% else %}You (Human Debater){% endif %}
                         </span>
                         <span class="text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase
                             {% if session.user_stance == 'PRO' %}bg-sage-100 text-sage-800 border border-sage-700/30{% else %}bg-claret-100 text-claret-800 border border-claret-700/30{% endif %}">
                             {{ session.user_stance }}
                         </span>
                     </div>
-                    <span class="text-xs text-ink-500 font-serif">Human Disputant</span>
+                    <span class="text-xs text-ink-500 font-serif">Human Contender</span>
                 </div>
             </div>
 
-            <!-- AI Persona Contender -->
+            <!-- AI Persona Debater -->
             <div class="flex items-center space-x-3.5 p-3 rounded-lg bg-paper-100 border border-paper-300">
                 <div class="w-10 h-10 rounded border border-paper-300 {{ session.persona_1.avatar_color }} flex items-center justify-center text-xl">
                     {{ session.persona_1.avatar_emoji }}
@@ -71,21 +71,21 @@
             </div>
         </div>
 
-        <!-- 4-Round Oxford Stepper -->
+        <!-- 4-Round Stepper -->
         <div class="mt-8 pt-6 border-t border-paper-200">
             <div class="flex items-center justify-between mb-2 text-xs">
                 <span class="font-editorial font-bold text-navy-900 uppercase tracking-widest text-[11px]">
                     {{ session.round_name }}
                 </span>
                 <span class="text-ink-500 font-mono text-[11px]">
-                    {% if session.current_round <= 4 %}Round {{ session.current_round }} of 4{% else %}Adjudicated{% endif %}
+                    {% if session.current_round <= 4 %}Round {{ session.current_round }} of 4{% else %}Finished & Scored{% endif %}
                 </span>
             </div>
             
             <div class="grid grid-cols-4 gap-2">
                 {% for r in "1234"|make_list %}
                 {% with r_num=forloop.counter %}
-                <div class="h-1.5 rounded-full transition-all {% if session.current_round > r_num or session.status == 'COMPLETED' %}bg-navy-900{% elif session.current_round == r_num %}bg-bronze-600{% else %}bg-paper-300{% endif %}">
+                <div class="h-1.5 rounded-full transition-all {% if session.current_round > r_num or session.status == 'COMPLETED' %}bg-navy-900{% elif session.current_round == r_num %}bg-bronze-600 animate-pulse{% else %}bg-paper-300{% endif %}">
                 </div>
                 {% endwith %}
                 {% endfor %}
@@ -93,7 +93,7 @@
         </div>
     </div>
 
-    <!-- Parliamentary Debate Speeches -->
+    <!-- Debate Arguments Stream -->
     <div class="space-y-6 mb-10">
         {% for r in rounds %}
         <div class="rounded-lg p-6 bg-paper-50 border border-paper-300 shadow-xs
@@ -123,16 +123,16 @@
                 {{ r.content }}
             </div>
 
-            <!-- Classical Fallacy Notice -->
+            <!-- Fallacy Notice -->
             {% if r.detected_fallacies %}
             <div class="pt-3 border-t border-paper-200 flex flex-wrap items-center gap-2">
                 <span class="text-[10px] font-mono uppercase tracking-wider font-semibold text-claret-800 flex items-center gap-1">
                     <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
-                    Fallacy Advisory:
+                    Fallacy Alert:
                 </span>
                 {% for f in r.detected_fallacies %}
                 <span title="{{ f.explanation }}" class="px-2 py-0.5 rounded bg-claret-100 text-claret-800 border border-claret-700/20 text-[10px] font-mono cursor-help">
-                    &para; {{ f.name }}
+                    ⚠ {{ f.name }}
                 </span>
                 {% endfor %}
             </div>
@@ -140,7 +140,7 @@
         </div>
         {% empty %}
         <div class="text-center py-12 text-ink-500 text-sm font-serif bg-paper-50 rounded-lg border border-paper-300 border-dashed">
-            The house is called to order. Deliver your opening address below.
+            The debate has started. Enter your opening argument below!
         </div>
         {% endfor %}
     </div>
@@ -151,18 +151,18 @@
         <div class="flex items-center justify-between mb-4 pb-3 border-b border-paper-200">
             <div>
                 <h3 class="text-base font-editorial font-bold text-navy-900 flex items-center gap-2">
-                    <i data-lucide="feather" class="w-4 h-4 text-bronze-600"></i>
-                    <span>Address Before the House: {{ session.round_name }}</span>
+                    <i data-lucide="edit-3" class="w-4 h-4 text-bronze-600"></i>
+                    <span>Your Turn: {{ session.round_name }}</span>
                 </h3>
                 <p class="text-xs text-ink-600 font-serif mt-0.5">
                     {% if session.current_round == 1 %}
-                        Present foundational definitions, axiomatic principles, and primary evidence.
+                        State your main argument clearly and support it with your best reasons and evidence.
                     {% elif session.current_round == 2 %}
-                        Directly refute {{ session.persona_1.name }}'s opening points. Expose contradictory logic.
+                        Respond to what {{ session.persona_1.name }} argued. Challenge their points and point out any weak spots.
                     {% elif session.current_round == 3 %}
-                        Cross-examine assumptions. Pose boundary conditions and second-order tensions.
+                        Address the tough questions, deal with counter-arguments, and test the opponent's assumptions.
                     {% else %}
-                        Synthesize your position and deliver your concluding plea to the Tribunal.
+                        Summarize your stance and make your final pitch to convince the judge.
                     {% endif %}
                 </p>
             </div>
@@ -175,21 +175,21 @@
         <form method="POST" action="{% url 'submit_speech' session.id %}" @submit="submitting = true">
             {% csrf_token %}
             <textarea name="speech_content" x-model="speech" rows="5" required
-                      placeholder="Articulate your argument with precision, evidence, and rhetorical elegance..."
+                      placeholder="Write your argument here with clear reasons, examples, and logic..."
                       class="w-full rounded-lg bg-paper-100 border border-paper-300 p-4 text-sm font-serif text-ink-900 placeholder-ink-400 focus:outline-none focus:border-navy-900 focus:bg-white transition-all resize-y mb-4 leading-relaxed"></textarea>
 
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-1.5 text-xs text-ink-500 font-serif italic">
                     <i data-lucide="info" class="w-3.5 h-3.5 text-navy-800"></i>
-                    <span>The opposing fellow and Chief Justice fallacy scan will respond upon delivery.</span>
+                    <span>Your opponent will respond and the AI judge will check for fallacies once you submit.</span>
                 </div>
 
                 <button type="submit" :disabled="submitting || !speech.trim()"
                         class="px-7 py-2.5 rounded bg-navy-900 hover:bg-navy-800 disabled:opacity-50 text-paper-50 font-semibold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center gap-2">
-                    <span x-show="!submitting">Deliver Speech to House</span>
+                    <span x-show="!submitting">Submit Argument</span>
                     <span x-show="submitting" class="flex items-center gap-2">
                         <svg class="animate-spin h-3.5 w-3.5 text-paper-50" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-                        <span>Disputant Deliberating...</span>
+                        <span>Opponent is Responding...</span>
                     </span>
                     <i data-lucide="send" class="w-3.5 h-3.5 text-bronze-500" x-show="!submitting"></i>
                 </button>
@@ -202,12 +202,12 @@
         <div class="inline-flex items-center justify-center w-12 h-12 rounded bg-navy-900 text-bronze-500 mb-3">
             <i data-lucide="award" class="w-6 h-6"></i>
         </div>
-        <h3 class="text-2xl font-editorial font-bold text-navy-900 mb-2">The Dispute Has Been Adjudicated</h3>
+        <h3 class="text-2xl font-editorial font-bold text-navy-900 mb-2">Debate Concluded!</h3>
         <p class="text-ink-600 font-serif text-sm max-w-md mx-auto mb-6 leading-relaxed">
-            The Chief Justice Tribunal has examined all four rounds of refutation and recorded the official decision.
+            The AI judge has evaluated all 4 rounds, scored both sides, and declared a winner.
         </p>
         <a href="{% url 'debate_detail' session.id %}" class="inline-flex items-center gap-2 px-7 py-3 rounded bg-navy-900 hover:bg-navy-800 text-paper-50 font-semibold text-xs uppercase tracking-wider shadow-sm transition-all">
-            <span>Examine Tribunal Verdict & Scorecard</span>
+            <span>View Judge's Verdict & Scorecard</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-bronze-500"></i>
         </a>
     </div>
