@@ -81,32 +81,14 @@
 
             <!-- Score Pill -->
             <div class="flex items-center gap-4 bg-paper-100 px-5 py-3 rounded border border-paper-300 font-mono">
-                <div class="text-center flex flex-col items-center">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-6 h-6 rounded border border-paper-300 flex items-center justify-center shrink-0 {% if session.mode == 'USER_VS_AI' %}bg-navy-900 text-paper-50{% else %}{{ session.persona_1.avatar_color }}{% endif %}">
-                            {% if session.mode == 'USER_VS_AI' %}
-                                {% include 'debates/_persona_icon.html' with is_user=True size_class='w-3.5 h-3.5' %}
-                            {% else %}
-                                {% include 'debates/_persona_icon.html' with persona=session.persona_1 size_class='w-3.5 h-3.5' %}
-                            {% endif %}
-                        </span>
-                        <span class="text-2xl font-editorial font-bold text-navy-900">{{ judgement.speaker_1_total_score }}</span>
-                    </div>
-                    <div class="text-[10px] text-ink-500 uppercase tracking-wider mt-0.5">{{ judgement.speaker_1_name|truncatechars:12 }}</div>
+                <div class="text-center">
+                    <div class="text-2xl font-editorial font-bold text-navy-900">{{ judgement.speaker_1_total_score }}</div>
+                    <div class="text-[10px] text-ink-500 uppercase tracking-wider">{{ judgement.speaker_1_name|truncatechars:12 }}</div>
                 </div>
                 <div class="text-xs font-serif italic text-ink-400">vs</div>
-                <div class="text-center flex flex-col items-center">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-6 h-6 rounded border border-paper-300 flex items-center justify-center shrink-0 {% if session.mode == 'USER_VS_AI' %}{{ session.persona_1.avatar_color }}{% else %}{{ session.persona_2.avatar_color }}{% endif %}">
-                            {% if session.mode == 'USER_VS_AI' %}
-                                {% include 'debates/_persona_icon.html' with persona=session.persona_1 size_class='w-3.5 h-3.5' %}
-                            {% else %}
-                                {% include 'debates/_persona_icon.html' with persona=session.persona_2 size_class='w-3.5 h-3.5' %}
-                            {% endif %}
-                        </span>
-                        <span class="text-2xl font-editorial font-bold text-bronze-700">{{ judgement.speaker_2_total_score }}</span>
-                    </div>
-                    <div class="text-[10px] text-ink-500 uppercase tracking-wider mt-0.5">{{ judgement.speaker_2_name|truncatechars:12 }}</div>
+                <div class="text-center">
+                    <div class="text-2xl font-editorial font-bold text-bronze-700">{{ judgement.speaker_2_total_score }}</div>
+                    <div class="text-[10px] text-ink-500 uppercase tracking-wider">{{ judgement.speaker_2_name|truncatechars:12 }}</div>
                 </div>
             </div>
         </div>
@@ -189,15 +171,6 @@
             <div class="rounded-lg p-6 bg-paper-50 border border-paper-300 shadow-xs">
                 <div class="flex items-center justify-between mb-3 pb-2 border-b border-paper-200">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-7 h-7 rounded border border-paper-300 flex items-center justify-center shrink-0 {% if r.speaker == 'USER' %}bg-navy-900 text-paper-50{% elif r.speaker == 'AI_1' %}{{ session.persona_1.avatar_color }}{% else %}{{ session.persona_2.avatar_color }}{% endif %}">
-                            {% if r.speaker == 'USER' %}
-                                {% include 'debates/_persona_icon.html' with is_user=True size_class='w-4 h-4' %}
-                            {% elif r.speaker == 'AI_1' %}
-                                {% include 'debates/_persona_icon.html' with persona=session.persona_1 size_class='w-4 h-4' %}
-                            {% else %}
-                                {% include 'debates/_persona_icon.html' with persona=session.persona_2 size_class='w-4 h-4' %}
-                            {% endif %}
-                        </span>
                         <span class="font-editorial font-bold text-navy-900 text-base">{{ r.speaker_name }}</span>
                         <span class="text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase
                             {% if r.stance == 'PRO' %}bg-sage-100 text-sage-800 border border-sage-700/30

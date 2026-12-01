@@ -140,10 +140,8 @@
                        class="rounded-lg border p-3.5 cursor-pointer transition-all flex items-start gap-3">
                     <input type="radio" name="persona_1_id" value="{{ persona.id }}" x-model="persona1" class="mt-1 text-navy-900">
                     <div>
-                        <div class="flex items-center gap-2 font-editorial font-bold text-navy-900 text-sm">
-                            <span class="w-7 h-7 rounded border border-paper-300 {{ persona.avatar_color }} flex items-center justify-center shrink-0">
-                                {% include 'debates/_persona_icon.html' with persona=persona size_class='w-4 h-4' %}
-                            </span>
+                        <div class="flex items-center gap-1.5 font-editorial font-bold text-navy-900 text-sm">
+                            <span>{{ persona.avatar_emoji }}</span>
                             <span>{{ persona.name }}</span>
                         </div>
                         <div class="text-xs text-bronze-700 font-serif italic mt-0.5">{{ persona.debate_style }}</div>
@@ -164,10 +162,8 @@
                            class="rounded-lg border p-3.5 cursor-pointer transition-all flex items-start gap-3">
                         <input type="radio" name="persona_2_id" value="{{ persona.id }}" x-model="persona2" class="mt-1 text-claret-800">
                         <div>
-                            <div class="flex items-center gap-2 font-editorial font-bold text-navy-900 text-sm">
-                                <span class="w-7 h-7 rounded border border-paper-300 {{ persona.avatar_color }} flex items-center justify-center shrink-0">
-                                    {% include 'debates/_persona_icon.html' with persona=persona size_class='w-4 h-4' %}
-                                </span>
+                            <div class="flex items-center gap-1.5 font-editorial font-bold text-navy-900 text-sm">
+                                <span>{{ persona.avatar_emoji }}</span>
                                 <span>{{ persona.name }}</span>
                             </div>
                             <div class="text-xs text-bronze-700 font-serif italic mt-0.5">{{ persona.debate_style }}</div>

@@ -79,25 +79,13 @@
 
                 <!-- Combatants Info -->
                 <div class="flex items-center space-x-2 text-xs text-ink-600 mb-4 bg-paper-100 p-2.5 rounded border border-paper-200">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-6 h-6 rounded border border-paper-300 flex items-center justify-center shrink-0 {% if d.mode == 'USER_VS_AI' %}bg-navy-900 text-paper-50{% else %}{{ d.persona_1.avatar_color }}{% endif %}">
-                            {% if d.mode == 'USER_VS_AI' %}
-                                {% include 'debates/_persona_icon.html' with is_user=True size_class='w-3.5 h-3.5' %}
-                            {% else %}
-                                {% include 'debates/_persona_icon.html' with persona=d.persona_1 size_class='w-3.5 h-3.5' %}
-                            {% endif %}
-                        </span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm">{% if d.mode == 'USER_VS_AI' %}🏛️{% else %}{{ d.persona_1.avatar_emoji }}{% endif %}</span>
                         <span class="font-editorial font-bold text-navy-900">{% if d.mode == 'USER_VS_AI' %}{{ d.user.username|default:"You" }}{% else %}{{ d.persona_1.name|truncatechars:10 }}{% endif %}</span>
                     </div>
                     <span class="text-ink-400 font-serif italic text-xs">vs</span>
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-6 h-6 rounded border border-paper-300 flex items-center justify-center shrink-0 {% if d.mode == 'USER_VS_AI' %}{{ d.persona_1.avatar_color }}{% else %}{{ d.persona_2.avatar_color }}{% endif %}">
-                            {% if d.mode == 'USER_VS_AI' %}
-                                {% include 'debates/_persona_icon.html' with persona=d.persona_1 size_class='w-3.5 h-3.5' %}
-                            {% else %}
-                                {% include 'debates/_persona_icon.html' with persona=d.persona_2 size_class='w-3.5 h-3.5' %}
-                            {% endif %}
-                        </span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm">{% if d.mode == 'USER_VS_AI' %}{{ d.persona_1.avatar_emoji }}{% else %}{{ d.persona_2.avatar_emoji }}{% endif %}</span>
                         <span class="font-editorial font-bold text-navy-900">{% if d.mode == 'USER_VS_AI' %}{{ d.persona_1.name|truncatechars:10 }}{% else %}{{ d.persona_2.name|truncatechars:10 }}{% endif %}</span>
                     </div>
                 </div>
