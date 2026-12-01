@@ -20,12 +20,12 @@
 - **AI vs AI Arena:** Spectate two intellectual titans (e.g., Socrates vs Techno-Optimist Neo) clash autonomously round by round.
 
 ### 2. Autonomous AI Personas with Distinct Styles
-- 🏛️ **Socrates of Athens:** Socratic method, first-principles questioning, and logic.
-- 🚀 **Techno-Optimist Neo:** Data-driven innovation, empirical progress, and future trends.
-- 🏮 **Diogenes the Cynic:** Direct, common-sense street realism that cuts through academic jargon.
-- ⚖️ **Legal Titan Sarah:** Evidence-based analysis, burden of proof, and legal precedents.
-- ♟️ **Machiavellian Strategist:** Realpolitik, incentive structures, and strategic pragmatism.
-- 🌐 **Utilitarian Philosopher:** Consequentialism, practical harm reduction, and measurable outcomes.
+- 🧔‍♂️ **Socrates of Athens:** Socratic method, first-principles questioning, and logic.
+- 🧑‍💻 **Techno-Optimist Neo:** Data-driven innovation, empirical progress, and future trends.
+- 🧐 **Diogenes the Cynic:** Direct, common-sense street realism that cuts through academic jargon.
+- 👩‍⚖️ **Legal Titan Sarah:** Evidence-based analysis, burden of proof, and legal precedents.
+- 🕵️ **Machiavellian Strategist:** Realpolitik, incentive structures, and strategic pragmatism.
+- 🧑‍🏫 **Utilitarian Philosopher:** Consequentialism, practical harm reduction, and measurable outcomes.
 
 ### 3. Real-Time Fallacy Radar
 Live scanning during every round to detect and highlight common informal and rhetorical fallacies:

@@ -118,8 +118,8 @@
             <div class="bg-paper-50 rounded-lg border border-paper-300 p-6 hover:border-paper-400 transition-all flex flex-col justify-between">
                 <div>
                     <div class="flex items-start justify-between mb-4">
-                        <div class="w-10 h-10 rounded border border-paper-300 {{ persona.avatar_color }} flex items-center justify-center text-xl shadow-xs">
-                            {{ persona.avatar_emoji }}
+                        <div class="w-10 h-10 rounded border border-paper-300 {{ persona.avatar_color }} flex items-center justify-center shadow-xs">
+                            {% include 'debates/_persona_icon.html' with persona=persona size_class='w-6 h-6' %}
                         </div>
                         <span class="text-[9px] font-mono font-semibold uppercase tracking-widest px-2 py-0.5 rounded bg-paper-200 text-ink-600 border border-paper-300">
                             {{ persona.difficulty }}

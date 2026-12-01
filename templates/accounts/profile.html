@@ -98,8 +98,10 @@
                     <tr class="hover:bg-paper-100 transition-colors">
                         <td class="py-3 px-3 text-ink-500 font-mono whitespace-nowrap">{{ d.created_at|date:"M d, Y" }}</td>
                         <td class="py-3 px-3 font-editorial font-bold text-navy-900 max-w-xs truncate">&ldquo;{{ d.display_topic }}&rdquo;</td>
-                        <td class="py-3 px-3 text-ink-700 flex items-center gap-1.5 whitespace-nowrap font-serif">
-                            <span>{{ d.persona_1.avatar_emoji }}</span>
+                        <td class="py-3 px-3 text-ink-700 flex items-center gap-2 whitespace-nowrap font-serif">
+                            <span class="w-6 h-6 rounded border border-paper-300 {{ d.persona_1.avatar_color }} flex items-center justify-center shrink-0">
+                                {% include 'debates/_persona_icon.html' with persona=d.persona_1 size_class='w-3.5 h-3.5' %}
+                            </span>
                             <span>{{ d.persona_1.name }}</span>
                         </td>
                         <td class="py-3 px-3 whitespace-nowrap">
