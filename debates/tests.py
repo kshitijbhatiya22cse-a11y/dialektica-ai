@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 from .models import Persona, Topic, DebateSession, DebateRound, DebateJudgement
 from .ai_service import detect_fallacies_in_text, generate_speech, adjudicate_debate
 
-class DialecticaEngineTests(TestCase):
+class DialekticaEngineTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username="testphilosopher", password="testpassword123")
         self.persona = Persona.objects.create(

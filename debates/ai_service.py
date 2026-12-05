@@ -1,5 +1,5 @@
 """
-Dialectica AI Dialectic & Adjudication Engine.
+Dialektica AI Dialectic & Adjudication Engine.
 Supports:
 1. Real LLM execution via Google Gemini / OpenAI / Groq if API keys exist.
 2. Built-in Local Heuristic & Dialectic Simulation Engine that produces rich, context-aware,

@@ -147,7 +147,7 @@ class Command(BaseCommand):
 
         admin_username = os.environ.get("DJANGO_SUPERUSER_USERNAME")
         admin_password = os.environ.get("DJANGO_SUPERUSER_PASSWORD")
-        admin_email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "admin@dialectica.ai")
+        admin_email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "admin@dialektica.ai")
 
         if admin_username and admin_password:
             if not User.objects.filter(username=admin_username).exists():

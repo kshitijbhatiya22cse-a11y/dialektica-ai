@@ -1,7 +1,7 @@
 @echo off
-title Dialectica AI - Argument Arena
+title Dialektica AI - Argument Arena
 echo ===================================================
-echo   Starting Dialectica AI Development Server...
+echo   Starting Dialektica AI Development Server...
 echo   Open your browser at: http://127.0.0.1:8001/
 echo ===================================================
 echo.

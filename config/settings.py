@@ -1,5 +1,5 @@
 """
-Django settings for Dialectica AI project.
+Django settings for Dialektica AI project.
 """
 
 from pathlib import Path

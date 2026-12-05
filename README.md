@@ -1,6 +1,6 @@
-# ⚔️ Dialectica AI — The Autonomous AI Argument Arena & Rhetoric SaaS
+# ⚔️ Dialektica AI — The Autonomous AI Argument Arena & Rhetoric SaaS
 
-**Dialectica AI** is a, full-stack AI SaaS application that brings ancient Socratic dialectics into the machine learning era. Users can spar against distinct philosophical AI personas across 4 collegiate debate rounds, detect logical fallacies in real time, and receive rigorous multidimensional adjudications from an AI Chief Justice.
+**Dialektica AI** is a, full-stack AI SaaS application that brings ancient Socratic dialectics into the machine learning era. Users can spar against distinct philosophical AI personas across 4 collegiate debate rounds, detect logical fallacies in real time, and receive rigorous multidimensional adjudications from an AI Chief Justice.
 
 ---
 ## 🛠️ Tech Stack

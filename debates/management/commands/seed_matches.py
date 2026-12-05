@@ -13,7 +13,7 @@ class Command(BaseCommand):
 
         showcase_user = User.objects.filter(is_superuser=False).first() or User.objects.first()
         if not showcase_user:
-            showcase_user = User.objects.create_user(username="dialectica_showcase")
+            showcase_user = User.objects.create_user(username="dialektica_showcase")
             showcase_user.set_unusable_password()
             showcase_user.save()
         topic1 = Topic.objects.filter(category='AI & TECH').first()

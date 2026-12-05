@@ -18,7 +18,7 @@ def register_view(request):
             # Ensure profile exists
             UserProfile.objects.get_or_create(user=user)
             login(request, user)
-            messages.success(request, f"Welcome to Dialectica AI, {user.username}! Your dialectical arena is ready.")
+            messages.success(request, f"Welcome to Dialektica AI, {user.username}! Your dialectical arena is ready.")
             return redirect('dashboard')
         else:
             for error in form.errors.values():
@@ -51,7 +51,7 @@ def login_view(request):
 @require_POST
 def logout_view(request):
     logout(request)
-    messages.info(request, "You have been logged out of Dialectica AI.")
+    messages.info(request, "You have been logged out of Dialektica AI.")
     return redirect('home')
 
 
