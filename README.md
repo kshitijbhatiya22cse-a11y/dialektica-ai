@@ -85,15 +85,15 @@ At the end of round 4, the judging panel scores both debaters on a 0–100 scale
 
 ### 3. Start the Server
 ```bash
-.\venv\Scripts\python.exe manage.py runserver
+.\venv\Scripts\python.exe manage.py runserver 127.0.0.1:8001
 ```
-Visit **`http://127.0.0.1:8000/`** in your browser.
+Visit **`http://127.0.0.1:8001/`** in your browser.
 
 ---
 
 ## 🔑 Admin Access Setup
 
-- **Admin Console:** `http://127.0.0.1:8000/admin/`
+- **Admin Console:** `http://127.0.0.1:8001/admin/`
 - Create an admin account locally using Django's interactive prompt:
   ```bash
   .\venv\Scripts\python.exe manage.py createsuperuser
