@@ -1,3 +1,7 @@
+import os
+from io import StringIO
+from unittest.mock import patch
+from django.core.management import call_command
 from django.test import TestCase, Client
 from django.urls import reverse
 from django.contrib.auth.models import User
@@ -23,6 +27,16 @@ class AccountsViewsTests(TestCase):
     def test_login_and_logout(self):
         resp = self.client.get(reverse('login'))
         self.assertEqual(resp.status_code, 200)
+        self.assertNotContains(resp, "admin123")
 
         resp = self.client.get(reverse('logout'))
         self.assertEqual(resp.status_code, 302)
+
+    def test_seed_data_no_hardcoded_superuser(self):
+        env_without_admin = {
+            k: v for k, v in os.environ.items()
+            if k not in ('DJANGO_SUPERUSER_USERNAME', 'DJANGO_SUPERUSER_PASSWORD')
+        }
+        with patch.dict(os.environ, env_without_admin, clear=True):
+            call_command('seed_data', stdout=StringIO())
+        self.assertEqual(User.objects.filter(is_superuser=True).count(), 0)

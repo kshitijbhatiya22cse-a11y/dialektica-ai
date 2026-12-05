@@ -1,3 +1,4 @@
+import os
 from django.core.management.base import BaseCommand
 from debates.models import Persona, Topic
 from django.contrib.auth.models import User
@@ -144,15 +145,26 @@ class Command(BaseCommand):
         for t in topics_data:
             Topic.objects.update_or_create(title=t["title"], defaults=t)
 
-        if not User.objects.filter(username="admin").exists():
-            admin_user = User.objects.create_superuser("admin", "admin@dialectica.ai", "admin123")
-            admin_profile, _ = UserProfile.objects.get_or_create(user=admin_user)
-            admin_profile.elo_rating = 1650
-            admin_profile.debates_count = 15
-            admin_profile.wins = 12
-            admin_profile.losses = 2
-            admin_profile.draws = 1
-            admin_profile.save()
-            self.stdout.write("Created demo admin user (admin / admin123)")
+        admin_username = os.environ.get("DJANGO_SUPERUSER_USERNAME")
+        admin_password = os.environ.get("DJANGO_SUPERUSER_PASSWORD")
+        admin_email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "admin@dialectica.ai")
+
+        if admin_username and admin_password:
+            if not User.objects.filter(username=admin_username).exists():
+                admin_user = User.objects.create_superuser(admin_username, admin_email, admin_password)
+                admin_profile, _ = UserProfile.objects.get_or_create(user=admin_user)
+                admin_profile.elo_rating = 1650
+                admin_profile.debates_count = 15
+                admin_profile.wins = 12
+                admin_profile.losses = 2
+                admin_profile.draws = 1
+                admin_profile.save()
+                self.stdout.write(f"Created superuser '{admin_username}' from environment variables.")
+        elif not User.objects.filter(is_superuser=True).exists():
+            self.stdout.write(
+                self.style.WARNING(
+                    "No superuser exists yet. Run 'python manage.py createsuperuser' to create an admin account."
+                )
+            )
 
         self.stdout.write(self.style.SUCCESS("All personas and topics updated with classic academic styling!"))

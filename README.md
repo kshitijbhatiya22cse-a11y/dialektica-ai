@@ -91,12 +91,14 @@ Visit **`http://127.0.0.1:8000/`** in your browser.
 
 ---
 
-## 🔑 Pre-Seeded Credentials
+## 🔑 Admin Access Setup
 
 - **Admin Console:** `http://127.0.0.1:8000/admin/`
-- **Username:** `admin`
-- **Password:** `admin123`
-- *(Admin profile is already upgraded to Pro Master with an active Elo rating of 1650)*
+- Create an admin account locally using Django's interactive prompt:
+  ```bash
+  .\venv\Scripts\python.exe manage.py createsuperuser
+  ```
+- Or, for automated seeding, set `DJANGO_SUPERUSER_USERNAME` and `DJANGO_SUPERUSER_PASSWORD` in your `.env` file before running `seed_data`.
 
 ---
 

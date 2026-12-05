@@ -11,7 +11,11 @@ class Command(BaseCommand):
             self.stdout.write("Completed debates already exist.")
             return
 
-        admin_user = User.objects.filter(username="admin").first()
+        showcase_user = User.objects.filter(is_superuser=False).first() or User.objects.first()
+        if not showcase_user:
+            showcase_user = User.objects.create_user(username="dialectica_showcase")
+            showcase_user.set_unusable_password()
+            showcase_user.save()
         topic1 = Topic.objects.filter(category='AI & TECH').first()
         topic2 = Topic.objects.filter(category='PHILOSOPHY').first()
 
@@ -22,7 +26,7 @@ class Command(BaseCommand):
         # Match 1: AI vs AI: Socrates vs Neo on AGI existential threat
         if topic1 and socrates and neo:
             session1 = DebateSession.objects.create(
-                user=admin_user,
+                user=showcase_user,
                 topic=topic1,
                 mode='AI_VS_AI',
                 user_stance='PRO',
@@ -83,10 +87,10 @@ class Command(BaseCommand):
             session1.save()
             self.stdout.write("Created Match 1: Socrates vs Neo")
 
-        # Match 2: Human (Admin) vs Diogenes on Silicon Consciousness
-        if topic2 and diogenes and admin_user:
+        # Match 2: Human showcase debater vs Diogenes on Silicon Consciousness
+        if topic2 and diogenes and showcase_user:
             session2 = DebateSession.objects.create(
-                user=admin_user,
+                user=showcase_user,
                 topic=topic2,
                 mode='USER_VS_AI',
                 user_stance='PRO',
@@ -112,9 +116,9 @@ class Command(BaseCommand):
                     session=session2,
                     round_number=r,
                     speaker='USER',
-                    speaker_name=admin_user.username,
+                    speaker_name=showcase_user.username,
                     stance='PRO',
-                    speech_title=f"Round {r}: {admin_user.username}",
+                    speech_title=f"Round {r}: {showcase_user.username}",
                     content=u_text,
                     detected_fallacies=[]
                 )
@@ -151,6 +155,6 @@ class Command(BaseCommand):
             )
             session2.winner = judge2['winner_code']
             session2.save()
-            self.stdout.write("Created Match 2: Admin vs Diogenes")
+            self.stdout.write(f"Created Match 2: {showcase_user.username} vs Diogenes")
 
         self.stdout.write(self.style.SUCCESS("Showcase matches successfully generated!"))
