@@ -43,9 +43,12 @@
                     <i data-lucide="plus" class="w-3.5 h-3.5 text-bronze-500"></i>
                     <span>New Debate</span>
                 </a>
-                <a href="{% url 'logout' %}" title="Log Out" class="p-2 text-ink-500 hover:text-claret-700 rounded-md hover:bg-paper-200 transition-colors">
-                    <i data-lucide="log-out" class="w-4 h-4"></i>
-                </a>
+                <form method="post" action="{% url 'logout' %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" title="Log Out" aria-label="Log Out" class="p-2 text-ink-500 hover:text-claret-700 rounded-md hover:bg-paper-200 transition-colors cursor-pointer">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    </button>
+                </form>
             {% else %}
                 <a href="{% url 'login' %}" class="px-3.5 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider text-ink-700 hover:text-navy-900 hover:bg-paper-200 transition-colors">
                     Log In

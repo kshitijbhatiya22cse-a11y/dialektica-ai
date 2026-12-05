@@ -29,8 +29,20 @@ class AccountsViewsTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertNotContains(resp, "admin123")
 
+        self.client.login(username="testuser", password="securepassword123")
+        dash = self.client.get(reverse('dashboard'))
+        self.assertContains(dash, f'action="{reverse("logout")}"')
+        self.assertContains(dash, 'csrfmiddlewaretoken')
+
+        # GET logout must be rejected (405 Method Not Allowed) and leave user logged in
         resp = self.client.get(reverse('logout'))
+        self.assertEqual(resp.status_code, 405)
+        self.assertEqual(self.client.get(reverse('dashboard')).status_code, 200)
+
+        # POST logout must succeed and log user out
+        resp = self.client.post(reverse('logout'))
         self.assertEqual(resp.status_code, 302)
+        self.assertEqual(self.client.get(reverse('dashboard')).status_code, 302)
 
     def test_seed_data_no_hardcoded_superuser(self):
         env_without_admin = {
